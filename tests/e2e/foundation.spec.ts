@@ -82,7 +82,10 @@ test("Tailwind utilities resolve to the brand tokens", async ({ page }) => {
     "rgb(246, 248, 247)",
   );
   await expect(page.locator("body")).toHaveCSS("color", "rgb(4, 53, 70)");
-  await expect(page.locator("main p")).toHaveCSS("color", "rgb(82, 100, 107)");
+  await expect(page.locator("p.text-muted-foreground").first()).toHaveCSS(
+    "color",
+    "rgb(82, 100, 107)",
+  );
 });
 
 test("the unfinished site asks not to be indexed", async ({ page }) => {

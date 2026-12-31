@@ -1,7 +1,7 @@
 # Design system foundation
 
-Source of truth: `src/app/globals.css`. Values are preliminary and will be tuned
-in Phase 01.
+Source of truth: `src/app/globals.css`. Colours are provisional until the client
+confirms them.
 
 ## Colour
 
@@ -9,9 +9,11 @@ in Phase 01.
 | ----------- | --------- | -------------------- | ------------------------------------------ |
 | Deep Ocean  | `#043546` | `#003647`            | Text, primary buttons, dark surfaces       |
 | Teal        | `#0085A5` | `#0086A8`            | Large accents, focus rings                 |
-| Teal strong | `#007591` | Derived              | Links and teal text                        |
+| Teal strong | `#006d88` | Derived              | Links and teal text                        |
 | Emerald     | `#1AB284` | `#21B684`            | Selective highlights, with Deep Ocean text |
 | White       | `#F6F8F7` | n/a                  | Page background                            |
+| Mist        | `#E3EAE8` | n/a                  | Alternate sections, `bg-surface-mist`      |
+| Deep        | `#02222E` | n/a                  | Footer, `bg-surface-deep`                  |
 | Slate       | `#52646B` | n/a                  | Secondary text                             |
 
 The PDF column is an on-screen conversion of the print artwork (CMYK 90/35/25/0
@@ -24,7 +26,9 @@ digital values. The logo files keep the converted artwork colours.
 | --------------------- | ------- | --------- |
 | Deep Ocean on White   | 12.28:1 | Pass      |
 | Slate on White        | 5.80:1  | Pass      |
-| Teal strong on White  | 4.98:1  | Pass      |
+| Teal strong on White  | 5.56:1  | Pass      |
+| Teal strong on Mist   | 4.85:1  | Pass      |
+| Slate on Mist         | 5.07:1  | Pass      |
 | Deep Ocean on Emerald | 4.83:1  | Pass      |
 | Teal on White         | 4.02:1  | **Fail**  |
 | Teal on Deep Ocean    | 3.06:1  | **Fail**  |
@@ -38,8 +42,8 @@ add them back if a component needs them.
 
 ## Type
 
-`text-display`, `text-heading`, `text-subheading`, `text-body`, `text-caption`.
-The first three scale with the viewport and set their own weight, line height and
+`text-display`, `text-title`, `text-heading`, `text-subheading`, `text-body`,
+`text-caption`. The first four scale with the viewport and set their own weight, line height and
 tracking.
 
 ## Layout, shape and depth
@@ -51,5 +55,7 @@ tracking.
 | Section space | `py-section`                                                   |
 | Radius        | `rounded-sm` 2px, `-md` 4px, `-lg` 6px, `-xl` 8px              |
 | Shadow        | `shadow-raised`, `shadow-overlay`                              |
+
+`notch` cuts the lower-left corner of a photograph. Set `--notch` to change its size.
 
 Everything else uses Tailwind's 0.25rem spacing scale.

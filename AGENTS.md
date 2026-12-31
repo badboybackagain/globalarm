@@ -29,18 +29,19 @@ Lenis, Lucide, MySQL through Prisma ORM 7, Playwright. npm only.
 
 ## Architecture
 
-| Path                                      | Holds                                           |
-| ----------------------------------------- | ----------------------------------------------- |
-| `src/app`                                 | Routes, layouts, global CSS                     |
-| `src/components/ui`                       | shadcn/ui primitives                            |
-| `src/components/shadcn-space`             | Registry components, once adapted to our design |
-| `src/components/{layout,sections,motion}` | Our own components                              |
-| `src/config`                              | Site and brand constants                        |
-| `src/lib`                                 | Fonts, `cn`, GSAP entry point, database         |
-| `src/providers`                           | Client context providers                        |
-| `prisma`                                  | Schema and migrations                           |
-| `scripts`                                 | Font download and Enhance release preparation   |
-| `tests/unit`, `tests/e2e`                 | Node test runner, Playwright                    |
+| Path                                      | Holds                                            |
+| ----------------------------------------- | ------------------------------------------------ |
+| `src/app`                                 | Routes, layouts, global CSS                      |
+| `src/components/ui`                       | shadcn/ui primitives                             |
+| `src/components/shadcn-space`             | Registry components, once adapted to our design  |
+| `src/components/{layout,sections,motion}` | Our own components                               |
+| `src/config`                              | Site, brand, navigation and publication settings |
+| `src/content`                             | Page text and data, typed in `types.ts`          |
+| `src/lib`                                 | Fonts, `cn`, GSAP entry point, database          |
+| `src/providers`                           | Client context providers                         |
+| `prisma`                                  | Schema and migrations                            |
+| `scripts`                                 | Font download and Enhance release preparation    |
+| `tests/unit`, `tests/e2e`                 | Node test runner, Playwright                     |
 
 Create a folder when its first file exists. `docs/engineering/ARCHITECTURE.md`
 lists the folders planned for later.
@@ -71,6 +72,8 @@ lists the folders planned for later.
   database dumps, client documents, personal contact details or Satoshi files.
 - Server secrets never use the `NEXT_PUBLIC_` prefix.
 - Validate all input on the server. Never log credentials or enquiry content.
+- Unapproved copy needs a `review` field in `src/content`. Never remove one, or set
+  `SITE_INDEXING`, without the owner's approval.
 - Enquiry forms must not ask for financial records or identity documents.
 
 ## Database

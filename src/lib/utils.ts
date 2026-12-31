@@ -5,7 +5,7 @@ import { createCn } from "cn/config";
 export const cn = createCn({
   extend: {
     theme: {
-      text: ["display", "heading", "subheading", "body", "caption"],
+      text: ["display", "title", "heading", "subheading", "body", "caption"],
       container: ["page", "content", "prose"],
       shadow: ["raised", "overlay"],
       ease: ["standard", "entrance", "exit"],

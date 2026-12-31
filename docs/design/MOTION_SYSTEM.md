@@ -1,21 +1,36 @@
-# Motion system foundation
+# Motion system
 
-Rules are in `ANIMATION.md`. These are the shared values and entry points.
+Rules are in `ANIMATION.md`.
 
-| Token                  | Value                           | Use                    |
-| ---------------------- | ------------------------------- | ---------------------- |
-| `--duration-fast`      | 160ms                           | Hover, press, focus    |
-| `--duration-base`      | 280ms                           | Menus, dialogs         |
-| `--duration-slow`      | 600ms                           | Reveals                |
-| `--duration-cinematic` | 1200ms                          | One signature sequence |
-| `--ease-standard`      | `cubic-bezier(0.2, 0, 0, 1)`    | Movement on screen     |
-| `--ease-entrance`      | `cubic-bezier(0.16, 1, 0.3, 1)` | Entering               |
-| `--ease-exit`          | `cubic-bezier(0.4, 0, 1, 1)`    | Leaving                |
+## One idea
 
-In Tailwind: `duration-(--duration-fast) ease-standard`. GSAP takes seconds and
-its own easing names, so map these when the first sequence is designed.
+Everything opens the way the logo's arrow points: from lower left to upper right.
 
-- `src/lib/motion/gsap.ts` registers `useGSAP`, ScrollTrigger and SplitText.
-  Register MotionPathPlugin there when a design needs it.
-- `src/providers/smooth-scroll-provider.tsx` runs Lenis on GSAP's ticker, and
-  leaves native scrolling in place for reduced motion. It is not mounted.
+| What                     | Where                      | How                                                   | Small screens     |
+| ------------------------ | -------------------------- | ----------------------------------------------------- | ----------------- |
+| Hero arrow and headline  | `motion/hero-motion.tsx`   | Timeline: emerald, teal, then photo; headline by line | CSS, arrow only   |
+| Photograph reveal        | `motion/page-motion.tsx`   | `data-motion="rise"`, once, only if below the screen  | Same              |
+| Photograph drift         | `motion/page-motion.tsx`   | `data-motion="drift"`, scrubbed, 5% each way          | Off               |
+| Section headings         | `motion/page-motion.tsx`   | `data-motion="lines"`, SplitText with masks           | Off               |
+| Expertise photograph     | `motion/swap-motion.tsx`   | Next photo opens over the last. Held by CSS `sticky`  | One photo per row |
+| Route between cities     | `motion/route-map.tsx`     | Line drawn as you scroll                              | Same              |
+| Approach staircase       | `motion/stair-motion.tsx`  | Risers and treads drawn as you scroll                 | Plain list        |
+| Inner page header photo  | `globals.css`, `data-wipe` | CSS, at first paint                                   | Same              |
+| Menus, accordions, links | Component classes          | CSS transitions, 160 to 280 ms                        | Same              |
+
+Nothing is pinned and scrolling is always native. Lenis stays unmounted because the
+design does not need it. The hero plays once per visit.
+
+## Tokens
+
+| Token                  | Value                           | Use                 |
+| ---------------------- | ------------------------------- | ------------------- |
+| `--duration-fast`      | 160ms                           | Hover, press, focus |
+| `--duration-base`      | 280ms                           | Menus, accordions   |
+| `--duration-slow`      | 600ms                           | Reserved            |
+| `--duration-cinematic` | 1200ms                          | Reserved            |
+| `--ease-standard`      | `cubic-bezier(0.2, 0, 0, 1)`    | Movement on screen  |
+| `--ease-entrance`      | `cubic-bezier(0.16, 1, 0.3, 1)` | Entering            |
+| `--ease-exit`          | `cubic-bezier(0.4, 0, 1, 1)`    | Leaving             |
+
+GSAP reveals use `expo.out`, which matches `--ease-entrance`.

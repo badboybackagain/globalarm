@@ -1,7 +1,8 @@
 # Animation rules
 
 Motion must explain, guide or give feedback. If removing it loses nothing,
-remove it. Do not build production motion until a phase explicitly asks for it.
+remove it. What exists is listed in `docs/design/MOTION_SYSTEM.md`: reuse it before
+adding more.
 
 ## Engines
 
@@ -35,7 +36,9 @@ remove it. Do not build production motion until a phase explicitly asks for it.
 
 ## Performance
 
-- Animate `transform` and `opacity`. Avoid width, height, top, left and filters.
+- Animate `transform` and `opacity`. `clip-path` is allowed for photograph reveals
+  only. Avoid width, height, top, left and filters.
+- The first text on a page must not wait for a script on small screens.
 - Read layout first, then write. Never alternate the two in a loop.
 - Set `will-change` just before a heavy animation and clear it afterwards.
 - Aim for 60 fps on a mid-range Android phone, and no layout shift.

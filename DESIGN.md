@@ -21,12 +21,11 @@ any future admin screens. The logo keeps its own lettering.
 
 | Use               | Weight  |
 | ----------------- | ------- |
-| Display headings  | 600–800 |
-| Section headings  | 600–700 |
-| Subheadings       | 500–600 |
+| Large headings    | 500     |
+| Subheadings       | 500–700 |
 | Body and captions | 400–500 |
-| Navigation        | 500–600 |
-| Buttons           | 600–700 |
+| Navigation        | 500     |
+| Buttons           | 700     |
 
 Hierarchy comes from size, weight and space. Use `tabular-nums` where figures
 are compared.
@@ -61,7 +60,27 @@ Never install full-page templates.
 | Labels that carry information   | Decorative labels above every heading      |
 | Verified facts                  | Invented metrics, logos or testimonials    |
 
-## Signature idea
+## Signature
 
-One brand moment may grow from the rising arrow in the logo. It is a concept for
-a later phase and is not built.
+The rising arrow in the logo becomes a window onto architecture. It appears large
+once, in the homepage hero, and as a tint in the closing section. Its square corner,
+cut from the lower left, is the `notch` crop on every feature photograph. Never use
+the arrow as a pattern, and never in place of the logo.
+
+## How the pages are composed
+
+- Light pages, with one ocean section as the turning point and an emerald close.
+- Large, calm, medium-weight headlines on the left. Detail sits right of centre.
+- Lists with fine rules, not cards.
+- Inner pages open in one of three ways (`split`, `ink`, `band`), chosen by area of
+  expertise, so each family is recognisable.
+- Every service page has one section unlike the others: a comparison, a set of
+  lenses or a sequence.
+- Photographs show architecture, in one ocean tone. Sources:
+  `docs/design/ASSET_INVENTORY.md`.
+
+## Writing
+
+Plain, specific and calm. Say what a decision involves, not how good we are. No
+guarantees, limits, rates or deadlines. Unapproved content carries a `review` note,
+which keeps it out of production.

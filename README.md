@@ -2,7 +2,8 @@
 
 Corporate website built with Next.js, TypeScript, Tailwind CSS, MySQL and Prisma.
 
-Status: foundation complete. The home page is a placeholder.
+Status: the public website is built and awaiting content approval. The enquiry form
+is a preview: it sends and stores nothing.
 
 ## Start
 
@@ -30,6 +31,13 @@ yet. To set one up, see [database and migrations](docs/deployment/DATABASE_MIGRA
 
 Before the first browser test, run
 `npx playwright install chromium --only-shell`.
+
+## Content and release switches
+
+Page text lives in `src/content`, contact details in `src/config/site.ts`. An item with
+a `review` field shows in development and staging but is left out when
+`APP_ENV=production`. Search engines are blocked until production also sets
+`SITE_INDEXING=allow`. Both are read during the build.
 
 Work on `sujal-dev`. `main` is production: see the
 [Git workflow](docs/engineering/GIT_WORKFLOW.md).
