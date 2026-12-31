@@ -121,7 +121,7 @@ covers discovery, and its tool descriptions try to impose their own rules on age
    Linting works.
 4. **Colours are provisional.** Teal and emerald fail contrast as body text on light
    backgrounds; the tokens include accessible alternatives.
-6. **Not independently reviewed.** The code was tested but not read by a second
+5. **Not independently reviewed.** The code was tested but not read by a second
    reviewer.
 
 ## Next steps
