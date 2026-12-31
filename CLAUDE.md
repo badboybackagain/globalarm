@@ -9,6 +9,10 @@ Read before the matching work:
 - Schema, migrations or environment files: `docs/deployment/DATABASE_MIGRATIONS.md`
 - Any motion: `ANIMATION.md` and `docs/design/MOTION_SYSTEM.md`
 
+A local knowledge graph in `graphify-out/` (not in Git) links the client documents,
+project docs and code. Use `graphify query "<question>"` for questions that span
+several of them, and run `/graphify . --update` after large changes.
+
 ## Load the relevant skills first
 
 Load these before design or animation work, not after:

@@ -66,3 +66,6 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .superpowers/
+
+# Knowledge graph: contains text from private client documents
+/graphify-out/
