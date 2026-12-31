@@ -1,7 +1,7 @@
 # Phase 00 setup report
 
-31 December 2026. The foundation is built and tested. MCP setup, client inputs and
-hosting checks are outstanding. Nothing has been pushed or deployed.
+31 December 2026. The foundation is built and tested. Client inputs, a
+real database test and hosting checks are outstanding. Nothing has been pushed or deployed.
 
 ## Environment
 
@@ -23,39 +23,35 @@ Windows 11, Node.js 24.11.0, npm 11.19.1, Git 2.52.0. The project accepts Node.j
 "Clean copy" is an export of only the tracked files to an empty folder, followed by
 `npm ci`.
 
-| Requirement                           | Status  | Evidence                                                                   |
-| ------------------------------------- | ------- | -------------------------------------------------------------------------- |
-| Git repository, `main`, origin        | PASS    | Remote reachable                                                           |
-| Reproducible install                  | PASS    | Clean copy; npm audit found 0 vulnerabilities                              |
-| Lint, types, formatting               | PASS    | Clean copy                                                                 |
-| Unit tests                            | PASS    | 8 of 8, in the workspace and clean copy                                    |
-| Production build without a database   | PASS    | No `DB_*` variables set                                                    |
-| Browser smoke test                    | PASS    | 8 of 8, desktop and mobile; no console, page or network errors             |
-| Satoshi loaded and applied everywhere | PASS    | Both files load from our own origin; form controls and code included       |
-| Tailwind and brand tokens             | PASS    | Computed colours checked in the browser                                    |
-| GSAP, ScrollTrigger, SplitText, Lenis | PASS    | Temporary page, since removed; Lenis stays off with reduced motion         |
-| Database module is server-only        | PASS    | A client import fails the build                                            |
-| Missing database settings             | PASS    | Clear error naming the variables, no values shown                          |
-| Real MySQL connection, including TLS  | PENDING | No database available                                                      |
-| shadcn/ui on Base UI                  | PASS    | `shadcn info`                                                              |
-| ShadcnSpace registry                  | PASS    | Searched and viewed items; nothing installed                               |
-| 29 agent skills                       | PASS    | 25 listed by Claude Code; 4 are manual, with files and hashes checked only |
-| shadcn MCP server                     | PENDING | Not configured. See below                                                  |
-| Logo                                  | PASS    | Vector paths from the client PDF; the light version matches its render     |
-| No secrets or client data tracked     | PASS    | Staged files scanned                                                       |
-| Enhance plan                          | PASS    | Written from Enhance's documentation                                       |
-| Enhance hosting                       | PENDING | Needs the provider's answers                                               |
+| Requirement                           | Status  | Evidence                                                                        |
+| ------------------------------------- | ------- | ------------------------------------------------------------------------------- |
+| Git repository, `main`, origin        | PASS    | Remote reachable                                                                |
+| Reproducible install                  | PASS    | Clean copy; npm audit found 0 vulnerabilities                                   |
+| Lint, types, formatting               | PASS    | Clean copy                                                                      |
+| Unit tests                            | PASS    | 8 of 8, in the workspace and clean copy                                         |
+| Production build without a database   | PASS    | No `DB_*` variables set                                                         |
+| Browser smoke test                    | PASS    | 8 of 8, desktop and mobile; no console, page or network errors                  |
+| Satoshi loaded and applied everywhere | PASS    | Both files load from our own origin; form controls and code included            |
+| Tailwind and brand tokens             | PASS    | Computed colours checked in the browser                                         |
+| GSAP, ScrollTrigger, SplitText, Lenis | PASS    | Temporary page, since removed; Lenis stays off with reduced motion              |
+| Database module is server-only        | PASS    | A client import fails the build                                                 |
+| Missing database settings             | PASS    | Clear error naming the variables, no values shown                               |
+| Real MySQL connection, including TLS  | PENDING | No database available                                                           |
+| shadcn/ui on Base UI                  | PASS    | `shadcn info`                                                                   |
+| ShadcnSpace registry                  | PASS    | Searched and viewed items; nothing installed                                    |
+| 29 agent skills                       | PASS    | 25 listed by Claude Code; 4 are manual, with files and hashes checked only      |
+| shadcn MCP server                     | PASS    | Started, connected and searched ShadcnSpace; needs your approval in Claude Code |
+| Logo                                  | PASS    | Vector paths from the client PDF; the light version matches its render          |
+| No secrets or client data tracked     | PASS    | Staged files scanned                                                            |
+| Enhance plan                          | PASS    | Written from Enhance's documentation                                            |
+| Enhance hosting                       | PENDING | Needs the provider's answers                                                    |
 
 ## MCP
 
-Not set up yet. To add it, run the command below, restart Claude Code and approve
-the server:
-
-```bash
-npx shadcn@latest mcp init --client claude
-```
-
-Until then the `shadcn` command line gives the same search and view access.
+`.mcp.json` configures the official shadcn server for this project, with no
+credentials. A direct test connected, listed 7 tools and searched ShadcnSpace.
+Claude Code shows it as pending approval: restart Claude Code in this folder and
+approve it.
 
 The ShadcnSpace MCP endpoint responds but was not added. The registry already
 covers discovery, and its tool descriptions try to impose their own rules on agents.
@@ -89,7 +85,7 @@ covers discovery, and its tool descriptions try to impose their own rules on age
 
 1. Decide whether the repository should be private, and confirm the commit author.
 2. Approve this report, then push `main`.
-3. Set up the shadcn MCP server.
+3. Restart Claude Code and approve the shadcn MCP server.
 4. Collect the client confirmations in section 13 of the blueprint.
 5. Send the hosting questions in `ENHANCE_DEPLOYMENT.md` to the provider.
 6. Start Phase 01.
