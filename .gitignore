@@ -1,0 +1,67 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# environment and secrets
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# MCP / Claude Code machine-local settings (may hold tokens)
+.claude/settings.local.json
+.claude/worktrees/
+.mcp.local.json
+CLAUDE.local.md
+
+# database dumps and backups (migrations under database/migrations stay tracked)
+*.dump
+*.sql.gz
+*.sql.zip
+*.bak
+/database/backups/
+/database/dumps/
+
+# client documents: confidential, and this repository is public
+/GlobalARM docs/
+/GlobalARM docs.zip
+/GlobalARM_Website_Discovery_and_Content_Blueprint.md
+/docs/business/*
+!/docs/business/README.md
+
+# Satoshi binaries: the ITF Free Font License forbids distributing them through
+# a repository. `npm run fonts:fetch` downloads them from Fontshare.
+/src/assets/fonts/satoshi/*.woff2
+
+# skill whose upstream repository has no licence; restore from skills-lock.json
+/.claude/skills/infinity-create-graphics/
+
+# local reference repositories
+/.references/
+/references/
+
+# tests and coverage
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# logs
+*.log
+
+# operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.superpowers/

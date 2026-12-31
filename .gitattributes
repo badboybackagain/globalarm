@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.webp binary
+
+# Keep exact bytes so the hashes in skills-lock.json stay valid.
+.claude/skills/** -text

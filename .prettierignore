@@ -1,0 +1,11 @@
+.next
+.claude
+package-lock.json
+skills-lock.json
+GlobalARM docs
+GlobalARM_Website_Discovery_and_Content_Blueprint.md
+docs/business/BUSINESS_BLUEPRINT.md
+public/brand
+src/app/icon.svg
+playwright-report
+test-results
