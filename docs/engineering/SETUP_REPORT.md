@@ -1,14 +1,59 @@
-# Phase 00 setup report
+# Setup report
+
+Phase 00B replaced the database layer and added the release process. Where the
+Phase 00 section below differs, this section applies.
+
+## Phase 00B: database, Git and deployment
+
+31 December 2026. Tested locally. Nothing has been pushed or deployed, and no
+production database has been contacted.
+
+| Requirement                        | Status  | Evidence                                                     |
+| ---------------------------------- | ------- | ------------------------------------------------------------ |
+| `sujal-dev` branch                 | PASS    | Created from `main`, which stays at the Phase 00 baseline    |
+| Commit author                      | PASS    | `Sujalofficial`                                              |
+| Prisma 7.10.1 with MySQL           | PASS    | Schema valid and client generated; no models yet             |
+| Prisma in the running site         | PASS    | Wrote and read a row on a disposable MySQL 8.4               |
+| Server-only client                 | PASS    | Importing it in browser code fails the build                 |
+| Build without a database           | PASS    | Home page also works without one                             |
+| Migrations                         | PASS    | Created, applied and checked on a disposable MySQL 8.4       |
+| Failed migration recovery          | PASS    | Stopped with an error, blocked retries, then recovered       |
+| Two deployments at once            | PASS    | The second stopped with an error; the first finished         |
+| Safety checks                      | PASS    | Remote, mismatched and forbidden commands were refused       |
+| Unit tests                         | PASS    | 24 passed; 2 need Linux                                      |
+| Release script on Linux            | PENDING | Linking and permission tests run first in GitHub Actions     |
+| GitHub Actions                     | PENDING | Runs after the first push. Same steps passed in a clean copy |
+| `globalarm_dev` on local MySQL 8.0 | PENDING | Needs the MySQL administrator password                       |
+| Branch protection                  | PENDING | Set in GitHub after the first push                           |
+| Enhance and production database    | PENDING | Needs hosting details                                        |
+
+Changes to Phase 00:
+
+- Removed `mysql2`, `src/lib/db/connection.ts` and the `database` folder.
+- Replaced the `DB_*` settings with `DATABASE_URL`.
+- npm audit reports 0 vulnerabilities, using two overrides for packages inside
+  Prisma's command line tool. Remove them once Prisma updates those packages.
+
+Risks:
+
+1. **The development computer is nearly out of disk space.** Installs failed until
+   temporary files were removed.
+2. The Enhance reference document mentioned in the brief was not found, so the setup
+   follows the brief and Enhance's public documentation.
+3. The site and migration logins share one file on the server.
+4. The code was tested but not read by a second reviewer.
+
+## Phase 00: foundation
 
 31 December 2026. The foundation is built and tested. Client inputs, a
 real database test and hosting checks are outstanding. Nothing has been pushed or deployed.
 
-## Environment
+### Environment
 
 Windows 11, Node.js 24.11.0, npm 11.19.1, Git 2.52.0. The project accepts Node.js
 22.20 or newer. The remote repository was reachable, empty and **public**.
 
-## Dependencies
+### Dependencies
 
 | Area      | Versions                                                                                                                         |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -18,7 +63,7 @@ Windows 11, Node.js 24.11.0, npm 11.19.1, Git 2.52.0. The project accepts Node.j
 | Data      | mysql2 3.27.0, server-only 0.0.1                                                                                                 |
 | Quality   | ESLint 10.17.0, Prettier 3.10.3, Playwright 1.66.1                                                                               |
 
-## Checks
+### Checks
 
 "Clean copy" is an export of only the tracked files to an empty folder, followed by
 `npm ci`.
@@ -46,7 +91,7 @@ Windows 11, Node.js 24.11.0, npm 11.19.1, Git 2.52.0. The project accepts Node.j
 | Enhance plan                          | PASS    | Written from Enhance's documentation                                            |
 | Enhance hosting                       | PENDING | Needs the provider's answers                                                    |
 
-## MCP
+### MCP
 
 `.mcp.json` configures the official shadcn server for this project, with no
 credentials. A direct test connected, listed 7 tools and searched ShadcnSpace.
@@ -56,7 +101,7 @@ approve it.
 The ShadcnSpace MCP endpoint responds but was not added. The registry already
 covers discovery, and its tool descriptions try to impose their own rules on agents.
 
-## Differences from the brief
+### Differences from the brief
 
 | Brief                                 | Done instead                                                      |
 | ------------------------------------- | ----------------------------------------------------------------- |
@@ -66,7 +111,7 @@ covers discovery, and its tool descriptions try to impose their own rules on age
 | Latest TypeScript                     | 6.0, because the lint tools do not support 7                      |
 | Full folder diagram                   | Folders are created when first used                               |
 
-## Risks
+### Risks
 
 1. **Build depends on Fontshare.** If the site is unreachable, or releases a new font
    version, a fresh build stops with instructions.
@@ -76,16 +121,13 @@ covers discovery, and its tool descriptions try to impose their own rules on age
    Linting works.
 4. **Colours are provisional.** Teal and emerald fail contrast as body text on light
    backgrounds; the tokens include accessible alternatives.
-5. **Commit author.** Git uses this computer's global identity, which becomes public
-   when pushed.
 6. **Not independently reviewed.** The code was tested but not read by a second
    reviewer.
 
 ## Next steps
 
-1. Decide whether the repository should be private, and confirm the commit author.
-2. Approve this report, then push `main`.
-3. Restart Claude Code and approve the shadcn MCP server.
-4. Collect the client confirmations in section 13 of the blueprint.
-5. Send the hosting questions in `ENHANCE_DEPLOYMENT.md` to the provider.
-6. Start Phase 01.
+1. Approve the first push of `main`, then `sujal-dev`. See `GIT_WORKFLOW.md`.
+2. Protect `main` in GitHub.
+3. Create the local databases. See `DATABASE_MIGRATIONS.md`.
+4. Send the questions in `ENHANCE_DEPLOYMENT.md` to the hosting provider.
+5. Test a full release on a staging website before production.

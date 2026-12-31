@@ -1,103 +1,128 @@
 # Deploying to Enhance
 
-A plan only. No hosting account, database or DNS has been touched.
+A plan only. No hosting account, database or DNS has been touched, and automatic
+deployment stays off until the owner approves the first release.
 
 Sources: Enhance docs on [Node.js](https://enhance.com/docs/website-tools/nodejs),
 [worker processes](https://enhance.com/docs/website-tools/worker-processes.html),
-[GitHub deploy](https://enhance.com/docs/github-deploy/github-deploy-on-enhance.html)
+[GitHub deploy](https://enhance.com/docs/github-deploy/github-deploy-on-enhance)
 and [databases](https://enhance.com/docs/database-role/end-user/add-a-database),
 read on 31 December 2026. **Ask** marks what those pages do not say.
 
+Related: [database migrations](DATABASE_MIGRATIONS.md),
+[persistent files](PERSISTENT_STORAGE.md).
+
+## How a release works
+
+1. A pull request is merged into `main`.
+2. Enhance copies the code to a new folder and runs the build command.
+3. If every step succeeds, Enhance points `deploys/current` at it and restarts the
+   worker. If any step fails, the old version stays live.
+
+GitHub Actions only checks code. Enhance is the only thing that deploys.
+
 ## 1. Confirm with the hosting provider
 
-- [ ] Node.js is enabled on the package. Packages created before 22 September
-      2025 have it off by default.
-- [ ] Worker processes are allowed on the package. GitHub deploy needs this to
-      restart the app.
-- [ ] Node.js 22.20 or newer, or 24, can be selected.
-- [ ] **Ask:** memory and CPU limits. `next build` can need over 1 GB.
-- [ ] **Ask:** outbound HTTPS to `registry.npmjs.org` and `api.fontshare.com`.
-- [ ] **Ask:** SSH access, MySQL version, hostname, connection limit and TLS.
+- [ ] Node.js is enabled. Packages created before 22 September 2025 have it off.
+- [ ] "Allow Worker processes" is enabled on the package.
+- [ ] Node.js 22.20 or newer, or 24.11 or newer, for **both** the build and worker.
+- [ ] **Ask:** SSH access as the website user, and the full home directory path.
+- [ ] **Ask:** memory, CPU and time limits for builds. `next build` can need over
+      1 GB.
+- [ ] **Ask:** outbound HTTPS to `registry.npmjs.org`, `api.fontshare.com` and
+      `binaries.prisma.sh`.
+- [ ] **Ask:** MySQL or MariaDB, version, hostname, connection limit and TLS.
+- [ ] **Ask:** whether the build can reach the database.
 - [ ] **Ask:** backup schedule and retention.
 
 ## 2. Create the database
 
-1. Go to Websites > (site) > Databases > Add database.
-2. Add a user for this site only. All privileges are selected by default. Reduce
-   the app user to `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
-3. Use a separate user with schema privileges for migrations.
-4. Record the hostname the panel shows. Do not assume `localhost`.
+1. Go to Websites > (site) > Databases > Add database. Use an empty database.
+2. Add a user for the site with only `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
+   Enhance selects all privileges by default.
+3. If allowed, add a second user for migrations that also has `CREATE`, `ALTER`,
+   `DROP`, `INDEX` and `REFERENCES`.
+4. Note the hostname the panel shows. Do not assume `localhost`.
 
-## 3. Set environment variables
+If the database is on another server, ask for TLS and add `?sslaccept=strict` to
+both URLs. Add `&sslcert=/full/path/ca.pem` for a private certificate authority. If
+MySQL 8 reports a public key error and TLS is not available, ask the provider
+before adding `allowPublicKeyRetrieval=true`.
 
-Set them in the panel, under Advanced > Worker processes > Environment variables.
-Names are in `.env.example`.
+## 3. Create the shared environment file
 
-- Never store values in the repository, in build commands or in `NEXT_PUBLIC_`
-  variables.
-- If the database is on another server, set `DB_SSL=true`, and `DB_SSL_CA` if the
-  provider uses a private certificate authority.
-- Keep `DB_CONNECTION_LIMIT` below the provider's limit.
-- Restart the app after a change.
+Follow [persistent files](PERSISTENT_STORAGE.md). Without it, deployments stop at the
+first step.
 
 ## 4. Connect GitHub
 
 1. Use GitHub connection > Connect, and grant access to this repository only.
-2. Track `main`. **Turn auto deploy off** until the site has passed review.
-3. Set the build command:
+2. Track `main`. Never track `sujal-dev` on the production website.
+3. **Leave auto deploy off** until the first release is approved.
+4. Set the build command:
 
    ```bash
-   npm ci --include=dev && npm run build
+   node scripts/prepare-enhance-release.mjs && npm ci --include=dev && npm run db:generate && npm run build && npm run db:migrate:deploy
    ```
 
-   Build tools are dev dependencies, so `--include=dev` is required when
-   `NODE_ENV=production` is set. The build downloads Satoshi from Fontshare and
-   fails if it cannot.
+| Step                | Why                                                                  |
+| ------------------- | -------------------------------------------------------------------- |
+| Prepare             | Links the shared environment file, which every later step reads      |
+| `npm ci`            | Installs exact versions. Build tools and Prisma are dev dependencies |
+| `db:generate`       | Creates Prisma Client, which is not in Git                           |
+| `build`             | Downloads and verifies Satoshi, then builds. Needs no database       |
+| `db:migrate:deploy` | Last, so a failed build never changes the database                   |
 
-Each deployment gets its own folder, and `deploys/current` points to the latest
-successful one. A failed build leaves the running version in place.
+If step one says the release is outside the home directory, confirm the real path
+and put `WEBSITE_HOME=/that/path` in front of `node`.
 
 ## 5. Run the application
 
-| Setting           | Value                                                                |
-| ----------------- | -------------------------------------------------------------------- |
-| Mode              | Automatic, so Enhance starts and restarts the app                    |
-| Working directory | `deploys/current` for GitHub deploys, relative to the home directory |
-| Startup command   | `npm run start -- --hostname 0.0.0.0 --port 3000`                    |
-| Port              | One you choose, 1024–65535, unique within the website                |
-| Proxy             | On, same port, path for the entire website                           |
+| Setting           | Value                                              |
+| ----------------- | -------------------------------------------------- |
+| Working directory | `deploys/current`                                  |
+| Startup command   | `npm run start -- --hostname 0.0.0.0 --port 3000`  |
+| Port              | Your choice, 1024–65535, unique within the website |
+| Proxy             | On, same port, for the entire website              |
 
-The port in the command must match the proxy port. Use either a Node.js app or a
-worker process, not both. **Ask** which one the provider recommends with GitHub
-deploy.
+`npm run start` alone uses port 3000 unless `PORT` is set. The proxy port must match.
+
+**Ask** whether to use a worker process or a Node.js app with GitHub deploy. Use one,
+not both. Enhance restarts worker processes after a successful deployment.
 
 ## 6. Domain and HTTPS
 
-1. Test on a staging website first.
-2. Make the final domain the **primary** domain: only that one is proxied.
-   Redirect aliases to it.
+1. Test everything on a staging website first.
+2. Make the final domain the **primary** domain: only that one is proxied. Redirect
+   aliases to it.
 3. Point DNS at Enhance, issue the certificate and redirect HTTP to HTTPS.
-   **Ask** where the panel manages certificates.
 4. Remove `robots: { index: false }` from `src/app/layout.tsx` at launch.
 
-## 7. Logs and restarts
+## 7. After every deployment
 
-- In Automatic mode, output goes to `persistent_app_<ID>.log` in the home
-  directory. The file is replaced at every start, so copy it before restarting.
-- To restart, switch the mode from Automatic to Manual and back.
-- Manual mode has no automatic restart and no logs.
+A finished build is not proof that the site works. Check:
 
-## 8. Releases and rollback
+- [ ] `curl -sI https://<domain>/` returns 200 over HTTPS.
+- [ ] The page loads in a browser with no console errors.
+- [ ] The worker log shows no errors and no restart loop.
+- [ ] `npm run db:migrate:status`, run in `deploys/current`, reports no pending or
+      failed migrations.
 
-1. Merge reviewed work to `main`. Run all checks.
-2. Back up the database if the release has a migration, then apply it.
-3. Deploy, then check the home page, logs and any form.
+The home page does not use the database, so it cannot prove the connection works.
+Add a health endpoint with the first feature that does.
 
-Enhance does not document a rollback button. To roll back, revert the commit on
-`main` and deploy again. Write migrations so the previous version still works.
+Node.js apps in Automatic mode log to `persistent_app_<ID>.log` in the home
+directory. The file is replaced at each start. **Ask** where worker logs are kept.
+
+## 8. Rolling back
+
+Enhance does not document a rollback button. Revert the change through a pull
+request and let it deploy. The database and uploaded files do not roll back: see
+[database migrations](DATABASE_MIGRATIONS.md#rolling-back).
 
 ## 9. Backups
 
-- Schedule database backups and test a restore before launch.
-- After a website restore, Node.js apps are **not** redeployed automatically, and
-  the GitHub connection is not included. Reconnect and deploy again.
+- Schedule backups of the database and `shared`. Test a restore before launch.
+- Back up before any migration that removes or converts data.
+- After a website restore, Enhance does **not** redeploy Node.js apps, and the GitHub
+  connection is not included. Reconnect and deploy again.

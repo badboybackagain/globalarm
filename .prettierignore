@@ -9,3 +9,5 @@ public/brand
 src/app/icon.svg
 playwright-report
 test-results
+src/generated
+prisma/migrations

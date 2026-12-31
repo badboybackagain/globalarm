@@ -4,7 +4,9 @@ One Next.js application serves pages, Route Handlers and database access. It run
 as a single Node.js process on Enhance, with MySQL beside it.
 
 ```text
-Browser -> Enhance proxy (HTTPS) -> next start -> MySQL
+Browser -> Enhance proxy (HTTPS) -> next start -> Prisma -> MySQL
+
+sujal-dev -> pull request -> CI -> main -> Enhance build and migrate -> live
 ```
 
 ## Decisions
@@ -17,8 +19,13 @@ Browser -> Enhance proxy (HTTPS) -> next start -> MySQL
 | Fonts fetched at build time                | The licence forbids distributing Satoshi through a repository.                                  |
 | One GSAP entry point                       | Plugins register once, and ESLint blocks direct imports.                                        |
 | Custom `cn`                                | The default drops custom sizes such as `text-display`.                                          |
-| Lazy database pool                         | Builds and static pages work with no database.                                                  |
-| No ORM                                     | No schema exists to justify one.                                                                |
+| Prisma 7.10.1, pinned                      | Prisma 8 supports MySQL only as Early Access and removed `migrate deploy`.                      |
+| Lazy Prisma Client                         | Builds and static pages work with no database.                                                  |
+| Checks in `prisma.config.ts`               | Every Prisma command loads it, so typed commands are checked too.                               |
+| One `DATABASE_URL`                         | The site, Prisma and TLS settings share one value.                                              |
+| `@next/env` loads settings                 | Prisma reads `.env.local` exactly as Next.js does.                                              |
+| Generated client not in Git                | It is rebuilt before `dev`, `build` and `typecheck`.                                            |
+| `overrides` for `effect` and `mysql2`      | Security fixes for packages inside the Prisma command line tool.                                |
 | Skills excluded from Tailwind scanning     | They added about 1 MB of unused CSS.                                                            |
 
 ## Reading the database
@@ -30,5 +37,4 @@ the build.
 ## Planned folders
 
 Created when first needed: `src/components/{ui,shadcn-space,layout,sections,motion,shared,forms}`,
-`src/content`, `src/hooks`, `src/services` (business logic), `src/repositories`
-(SQL), `src/validation`, `src/types`, `public/{images,videos,icons}`.
+`src/content`, `src/hooks`, `src/services` (business logic), `src/repositories` (Prisma queries), `src/validation`, `src/types`, `public/{images,videos,icons}`.
