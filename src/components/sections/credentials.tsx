@@ -1,41 +1,41 @@
 import { siteConfig } from "@/config/site";
 
+/** Who GlobalARM is, for whom, and on whose experience. Confirmed facts only. */
 export function Credentials() {
   const [first, second, third] = siteConfig.cities;
+  const facts = [
+    {
+      term: "Who we advise",
+      detail:
+        "Promoters, directors, CFOs, investors, established companies and growing businesses",
+    },
+    {
+      term: "What we do",
+      detail:
+        "Assess the position, compare the options, and coordinate the lenders, banks and specialists involved",
+    },
+    {
+      term: "Where",
+      detail: `${first}, ${second} and ${third}, and work that runs between them`,
+    },
+  ];
   return (
     <section
       aria-labelledby="credentials"
-      className="bg-surface-ink text-surface-ink-foreground"
+      className="bg-surface-deep surface-dark lg:bg-surface-ink"
     >
-      <div className="mx-auto grid max-w-page gap-x-10 gap-y-14 px-gutter py-section lg:grid-cols-12">
-        <h2
-          id="credentials"
-          data-motion="lines"
-          className="text-heading lg:col-span-8"
-        >
-          Rahul Dhongde brings over 24&nbsp;years of financial-industry
-          experience to decisions that are hard to reverse
+      <div className="mx-auto max-w-page px-gutter py-14 lg:py-20">
+        <h2 id="credentials" className="max-w-[24em] text-heading">
+          A corporate finance advisory firm, built on Rahul Dhongde’s
+          24+&nbsp;years in the financial industry
         </h2>
-        <dl className="grid content-end gap-8 lg:col-span-3 lg:col-start-10">
-          <div>
-            <dt className="font-bold">Who we advise</dt>
-            <dd className="mt-1 text-surface-ink-muted">
-              Promoters, boards, CFOs, investors and established companies
-            </dd>
-          </div>
-          <div>
-            <dt className="font-bold">What we cover</dt>
-            <dd className="mt-1 text-surface-ink-muted">
-              Corporate and international finance, transactions, forensics and
-              financial strategy
-            </dd>
-          </div>
-          <div>
-            <dt className="font-bold">Cities</dt>
-            <dd className="mt-1 text-surface-ink-muted">
-              {first}, {second} and {third}
-            </dd>
-          </div>
+        <dl className="mt-10 grid gap-x-16 gap-y-7 border-t pt-7 md:grid-cols-3 lg:mt-14">
+          {facts.map((fact) => (
+            <div key={fact.term}>
+              <dt className="text-lg font-bold">{fact.term}</dt>
+              <dd className="mt-1.5 text-muted-foreground">{fact.detail}</dd>
+            </div>
+          ))}
         </dl>
       </div>
     </section>

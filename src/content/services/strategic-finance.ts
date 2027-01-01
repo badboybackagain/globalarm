@@ -1,6 +1,6 @@
-import type { Service } from "@/content/types";
+import type { ServiceCopy } from "@/content/types";
 
-export const strategicFinanceServices: Service[] = [
+export const strategicFinanceServices: ServiceCopy[] = [
   {
     slug: "virtual-cfo",
     division: "strategic-finance",
@@ -142,7 +142,7 @@ export const strategicFinanceServices: Service[] = [
     title: "GST is a business question before it is a return",
     description:
       "GST and indirect tax advisory: impact analysis, diagnostic review, planning, refunds, transactions and support with audits and notices.",
-    photo: "terraces",
+    photo: "railyard",
     challenge: {
       heading: "Compliant, and still losing money to tax",
       body: [
@@ -275,7 +275,7 @@ export const strategicFinanceServices: Service[] = [
     title: "Plan the factory on paper first",
     description:
       "Business advisory for manufacturers: business and financial planning, structure, registration and licence coordination, supply and expansion planning.",
-    photo: "hall",
+    photo: "weld",
     challenge: {
       heading: "Fixed costs arrive before the first order",
       body: [

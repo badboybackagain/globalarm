@@ -7,12 +7,16 @@ import { cn } from "@/lib/utils";
 const tones = {
   ink: "bg-primary text-primary-foreground hover:bg-surface-deep [&_[data-arrow]]:bg-highlight [&_[data-arrow]]:text-highlight-foreground",
   emerald:
-    "bg-highlight text-highlight-foreground hover:bg-background [&_[data-arrow]]:bg-background [&_[data-arrow]]:text-foreground",
+    "bg-highlight text-highlight-foreground hover:bg-background [&_[data-arrow]]:bg-background [&_[data-arrow]]:text-highlight-foreground",
   inkOnColor:
     "bg-primary text-primary-foreground hover:bg-surface-deep [&_[data-arrow]]:bg-background [&_[data-arrow]]:text-foreground",
   outline: "text-foreground ring-1 ring-input ring-inset hover:bg-surface-mist",
   outlineInk:
     "text-surface-ink-foreground ring-1 ring-surface-ink-muted ring-inset hover:bg-surface-ink-border",
+  // The hero is ocean on small screens and light on wide ones.
+  hero: "bg-highlight text-highlight-foreground hover:bg-background lg:bg-primary lg:text-primary-foreground lg:hover:bg-surface-deep [&_[data-arrow]]:bg-background [&_[data-arrow]]:text-highlight-foreground lg:[&_[data-arrow]]:bg-highlight justify-between",
+  heroOutline:
+    "text-surface-ink-foreground ring-1 ring-surface-ink-muted ring-inset hover:bg-surface-ink-border lg:text-foreground lg:ring-input lg:hover:bg-surface-mist",
 } as const;
 
 export const buttonStyle = (tone: keyof typeof tones, className?: string) =>
@@ -50,7 +54,7 @@ export function ButtonLink({
   children,
   ...props
 }: ComponentProps<typeof Link> & { tone?: keyof typeof tones }) {
-  const solid = !tone.startsWith("outline");
+  const solid = !/outline/i.test(tone);
   return (
     <Link className={buttonStyle(tone, className)} {...props}>
       <ButtonLabel arrow={solid}>{children}</ButtonLabel>

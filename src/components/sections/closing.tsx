@@ -28,16 +28,16 @@ export function Closing({
       <div className="relative mx-auto max-w-page px-gutter py-section">
         <h2
           id="closing"
-          data-motion="lines"
+
           className="max-w-[12em] text-title"
         >
           {heading}
         </h2>
-        <p className="mt-6 max-w-md text-lg leading-relaxed">
-          A short description is enough to start. Please keep confidential
-          documents for a later, secure exchange.
+        <p className="mt-5 max-w-md text-lg leading-relaxed">
+          A short description is enough to start. Keep confidential documents
+          back until we have agreed how to exchange them.
         </p>
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
           <ButtonLink
             tone="inkOnColor"
             href={service ? `/contact?service=${service}` : "/contact"}

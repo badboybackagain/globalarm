@@ -1,6 +1,6 @@
-import type { Service } from "@/content/types";
+import type { ServiceCopy } from "@/content/types";
 
-export const corporateFinanceServices: Service[] = [
+export const corporateFinanceServices: ServiceCopy[] = [
   {
     slug: "loan-syndication",
     division: "corporate-finance",
@@ -10,7 +10,7 @@ export const corporateFinanceServices: Service[] = [
     title: "One borrowing requirement, organised for several lenders",
     description:
       "Corporate loan advisory and syndication support: credit analysis, loan structuring, lender materials and coordination through to documentation.",
-    photo: "ascent",
+    photo: "site",
     challenge: {
       heading: "A large requirement rarely suits a single conversation",
       body: [

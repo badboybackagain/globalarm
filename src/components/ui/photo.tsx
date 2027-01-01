@@ -12,6 +12,7 @@ export function Photo({
   decorative = false,
   lead = false,
   motion = "rise",
+  fill = false,
 }: {
   name: PhotoKey;
   sizes: string;
@@ -22,11 +23,13 @@ export function Photo({
   /** Above the fold: load first, and open at first paint. */
   lead?: boolean;
   motion?: "rise" | "none";
+  /** Stretch to the height of its column. */
+  fill?: boolean;
 }) {
   const { src, alt } = photos[name];
   return (
     <div
-      className={lead ? "h-full" : undefined}
+      className={lead || fill ? "h-full" : undefined}
       data-motion={!lead && motion === "rise" ? "rise" : undefined}
       data-wipe={lead ? "" : undefined}
     >

@@ -15,6 +15,12 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
+const next = [
+  "A first conversation about the decision, the timing and who is involved.",
+  "If we are not the right adviser, we say so.",
+  "If we are, the scope, fee basis and way of exchanging documents are agreed in writing before work starts.",
+];
+
 const large =
   "inline-block py-1 text-subheading underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-highlight";
 
@@ -36,13 +42,15 @@ export default function Page() {
     <main id="main">
       <JsonLd data={organizationSchema} />
       <PageHeader
-        title="Tell us about the decision you are facing"
-        intro="Say what you need, how soon, and what has already been tried. We can take it from there."
+        title="Discuss your requirement"
+        tagline="Tell us about the decision in front of you"
+        intro="Say what you need, how soon, and what has already been tried. A few sentences are enough."
+        tone="mist"
       />
-      <section className="mx-auto grid max-w-page gap-x-16 gap-y-12 px-gutter pb-section lg:grid-cols-12">
+      <section className="mx-auto grid max-w-page gap-x-16 gap-y-12 px-gutter py-section lg:grid-cols-12">
         <div className="lg:col-span-8">
           <h2 className="text-heading">Your enquiry</h2>
-          <p className="mt-4 mb-10 max-w-prose border-l-2 border-highlight pl-4">
+          <p className="mt-4 mb-8 max-w-prose border-l-2 border-highlight pl-4">
             This form is a preview. It checks your details and prepares an email
             for you to send yourself. It does not send or store anything.
           </p>
@@ -55,30 +63,45 @@ export default function Page() {
         </div>
         <aside
           aria-label="Contact details"
-          className="self-start bg-surface-ink p-8 text-surface-ink-foreground lg:sticky lg:top-28 lg:col-span-4 lg:p-10"
+          className="grid gap-8 self-start lg:sticky lg:top-28 lg:col-span-4"
         >
-          <h2 className="font-bold">Email</h2>
-          <a href={`mailto:${siteConfig.email}`} className={large}>
-            {siteConfig.email}
-          </a>
-          <h2 className="mt-7 font-bold">Phone</h2>
-          <ul>
-            {siteConfig.phones.map((phone) => (
-              <li key={phone.href}>
-                <a href={phone.href} className={large}>
-                  {phone.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <h2 className="mt-7 font-bold">Cities</h2>
-          <p className="mt-1 text-surface-ink-muted">
-            {siteConfig.cities.join(", ")}
-          </p>
-          <p className="mt-7 border-t border-surface-ink-border pt-6 text-surface-ink-muted">
-            For a sensitive matter, call first. Please do not put allegations or
-            confidential records in an email.
-          </p>
+          <div className="bg-surface-ink p-7 surface-dark lg:p-9">
+            <h2 className="font-bold">Email</h2>
+            <a href={`mailto:${siteConfig.email}`} className={large}>
+              {siteConfig.email}
+            </a>
+            <h2 className="mt-7 font-bold">Phone</h2>
+            <ul>
+              {siteConfig.phones.map((phone) => (
+                <li key={phone.href}>
+                  <a href={phone.href} className={large}>
+                    {phone.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <h2 className="mt-7 font-bold">Cities</h2>
+            <p className="mt-1 text-muted-foreground">
+              {siteConfig.cities.join(", ")}
+            </p>
+            <p className="mt-7 border-t pt-6 text-muted-foreground">
+              For a sensitive matter, call first. Please do not put allegations
+              or confidential records in an email.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-subheading font-bold">What happens next</h2>
+            <ol className="mt-3 border-t">
+              {next.map((step, index) => (
+                <li key={step} className="flex gap-4 border-b py-3.5">
+                  <span className="font-bold text-link tabular-nums">
+                    {index + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
         </aside>
       </section>
     </main>

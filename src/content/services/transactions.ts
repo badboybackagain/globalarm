@@ -1,6 +1,6 @@
-import type { Service } from "@/content/types";
+import type { ServiceCopy } from "@/content/types";
 
-export const transactionServices: Service[] = [
+export const transactionServices: ServiceCopy[] = [
   {
     slug: "mergers-acquisitions",
     division: "transactions-valuation",
@@ -10,7 +10,7 @@ export const transactionServices: Service[] = [
     title: "A deal is a decision, then a hundred smaller ones",
     description:
       "M&A advisory for buyers and sellers: target review, transaction readiness, structuring, financing options and completion support.",
-    photo: "gable",
+    photo: "pen",
     challenge: {
       heading: "Momentum is the hidden risk",
       body: [

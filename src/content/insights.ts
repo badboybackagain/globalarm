@@ -7,6 +7,11 @@ export type Insight = {
   summary: string;
   photo: PhotoKey;
   service: string;
+  category: string;
+  /** What to remember, in three lines. */
+  takeaways: string[];
+  /** Names from resources.ts, where the current rules can be checked. */
+  sources: string[];
   sections: { heading: string; body: string[]; list?: string[] }[];
   /** Drafts have no author or date until a qualified person approves them. */
   review?: string;
@@ -20,8 +25,15 @@ const allInsights: Insight[] = [
     title: "Before you ask for funding, answer these five questions",
     summary:
       "Most funding proposals are weakened by a question the company could have answered itself.",
-    photo: "ascent",
+    photo: "papers",
     service: "loan-syndication",
+    category: "Funding",
+    takeaways: [
+      "Name the asset or cost, its price and its date",
+      "Test repayment on a year that goes badly",
+      "Disclose weak points before the lender finds them",
+    ],
+    sources: ["Reserve Bank of India", "Department of Financial Services"],
     review: draft,
     sections: [
       {
@@ -67,8 +79,15 @@ const allInsights: Insight[] = [
     title: "What due diligence is really asking",
     summary:
       "The checklist can run to hundreds of lines. Underneath it are four questions.",
-    photo: "ribs",
+    photo: "pen",
     service: "corporate-due-diligence",
+    category: "Transactions",
+    takeaways: [
+      "Trace what was said to what can be shown",
+      "Ask whether past profit will survive new ownership",
+      "Decide early what would make you walk away",
+    ],
+    sources: ["Ministry of Corporate Affairs", "National Company Law Tribunal"],
     review: draft,
     sections: [
       {
@@ -109,6 +128,16 @@ const allInsights: Insight[] = [
       "A valuation answers a question. Change the question and the figure moves.",
     photo: "sails",
     service: "enterprise-valuation",
+    category: "Valuation",
+    takeaways: [
+      "Settle the purpose before the method",
+      "Use more than one approach, and explain the gap",
+      "Find the two assumptions that drive the result",
+    ],
+    sources: [
+      "Ministry of Corporate Affairs",
+      "Securities and Exchange Board of India",
+    ],
     review: draft,
     sections: [
       {
@@ -148,8 +177,15 @@ const allInsights: Insight[] = [
     title: "International expansion: what to settle before the first flight",
     summary:
       "An overseas entity is easy to open and hard to close. A few decisions are better made at home.",
-    photo: "bridge",
+    photo: "horizon",
     service: "global-expansion",
+    category: "International",
+    takeaways: [
+      "Set a limit on what you will spend finding out",
+      "Compare several markets on the same questions",
+      "Start with the lightest structure that works",
+    ],
+    sources: ["Reserve Bank of India", "Directorate General of Foreign Trade"],
     review: draft,
     sections: [
       {
@@ -188,8 +224,15 @@ const allInsights: Insight[] = [
     title: "Overseas borrowing: compare the whole cost, not the rate",
     summary:
       "A lower rate abroad is the start of a comparison, not the end of one.",
-    photo: "arch",
+    photo: "port",
     service: "ecb-compliance",
+    category: "International",
+    takeaways: [
+      "Compare full cost, including hedging and tax",
+      "Confirm the purpose is permitted before terms",
+      "Plan for reporting until the loan is repaid",
+    ],
+    sources: ["Reserve Bank of India"],
     review:
       "Editorial draft on a regulated subject. Needs review against current RBI rules.",
     sections: [
@@ -231,6 +274,16 @@ const allInsights: Insight[] = [
     summary: "What you do early decides what you will be able to prove later.",
     photo: "spiral",
     service: "forensic-audit",
+    category: "Risk",
+    takeaways: [
+      "Keep the circle small and write down who knows",
+      "Preserve originals, and do not open or alter files",
+      "Involve counsel before anyone is confronted",
+    ],
+    sources: [
+      "Serious Fraud Investigation Office",
+      "Ministry of Corporate Affairs",
+    ],
     review: draft,
     sections: [
       {
@@ -269,8 +322,15 @@ const allInsights: Insight[] = [
     title: "Five signs you have outgrown your finance function",
     summary:
       "The accounts are up to date, and you still cannot answer the question that matters.",
-    photo: "lattice",
+    photo: "ledger",
     service: "virtual-cfo",
+    category: "Strategic finance",
+    takeaways: [
+      "A forecast matters more than another report",
+      "Clear limits let others decide",
+      "Prepare months before a large decision",
+    ],
+    sources: ["Ministry of Corporate Affairs", "Income Tax Department"],
     review: draft,
     sections: [
       {
@@ -310,3 +370,13 @@ const allInsights: Insight[] = [
 export const insights = published(allInsights);
 export const findInsight = (slug: string) =>
   insights.find((insight) => insight.slug === slug);
+
+/** Minutes at 200 words a minute, never less than two. */
+export const readingTime = ({ sections }: Insight) => {
+  const text = sections.flatMap((s) => [
+    s.heading,
+    ...s.body,
+    ...(s.list ?? []),
+  ]);
+  return Math.max(2, Math.ceil(text.join(" ").split(/\s+/).length / 200));
+};

@@ -4,6 +4,7 @@ import type { Division, Service } from "@/content/types";
 
 import { corporateFinanceServices } from "./corporate-finance";
 import { internationalFinanceServices } from "./international-finance";
+import { profiles, type ProfileKey } from "./profiles";
 import { riskServices } from "./risk";
 import { strategicFinanceServices } from "./strategic-finance";
 import { transactionServices } from "./transactions";
@@ -15,7 +16,7 @@ export const allServices: Service[] = [
   ...transactionServices,
   ...riskServices,
   ...strategicFinanceServices,
-];
+].map((service) => ({ ...service, ...profiles[service.slug as ProfileKey] }));
 
 export const divisions: Division[] = published(allDivisions);
 export const services: Service[] = published(allServices);

@@ -6,9 +6,8 @@ import { Closing } from "@/components/sections/closing";
 import { PageHeader } from "@/components/sections/page-header";
 import { Photo } from "@/components/ui/photo";
 import { ReviewNote } from "@/components/ui/review-note";
-import { insights } from "@/content/insights";
+import { insights, readingTime, type Insight } from "@/content/insights";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
   title: "Insights",
@@ -18,77 +17,78 @@ export const metadata = pageMetadata({
   review: insights.every((insight) => insight.review) ? "drafts" : undefined,
 });
 
+function Meta({ insight }: { insight: Insight }) {
+  return (
+    <p className="text-link">
+      {insight.category}, {readingTime(insight)} minute read
+    </p>
+  );
+}
+
 export default function Page() {
   if (!insights.length) notFound();
+  const [first, ...rest] = insights;
   return (
     <main id="main">
       <PageMotion>
         <PageHeader
-          title="Worth reading before you decide"
+          title="Insights"
+          tagline="Worth reading before you decide"
           intro="Short notes on the questions that come up before a loan, a deal, an investigation or a move abroad."
         >
           <ReviewNote>{insights[0].review}</ReviewNote>
         </PageHeader>
-        <section aria-label="Articles" className="pb-section">
-          <ul className="mx-auto grid max-w-page gap-x-16 gap-y-16 px-gutter lg:grid-cols-12">
-            {insights.map((insight, index) => {
-              // The lead runs wide; the rest alternate seven and five columns.
-              const wide = index % 4 === 1 || index % 4 === 0;
-              const lead = index === 0;
-              return (
-                <li
-                  key={insight.slug}
-                  className={cn(
-                    lead
-                      ? "lg:col-span-12"
-                      : wide
-                        ? "lg:col-span-7"
-                        : "lg:col-span-5",
-                  )}
-                >
+        <section aria-label="Articles" className="pt-2 pb-section">
+          <div className="mx-auto max-w-page px-gutter">
+            <Link
+              href={`/insights/${first.slug}`}
+              className="group grid items-center gap-x-16 gap-y-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring lg:grid-cols-12"
+            >
+              <div className="lg:col-span-7">
+                <Photo
+                  name={first.photo}
+                  decorative
+                  sizes="(min-width: 64rem) 52vw, 90vw"
+                  className="aspect-[16/9]"
+                />
+              </div>
+              <div className="lg:col-span-5">
+                <Meta insight={first} />
+                <h2 className="mt-2 text-heading group-hover:text-link">
+                  {first.title}
+                </h2>
+                <p className="mt-3 text-lg text-muted-foreground">
+                  {first.summary}
+                </p>
+              </div>
+            </Link>
+            <ul className="mt-12 border-t">
+              {rest.map((insight) => (
+                <li key={insight.slug} className="border-b">
                   <Link
                     href={`/insights/${insight.slug}`}
-                    className={cn(
-                      "group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
-                      lead && "lg:grid lg:grid-cols-12 lg:gap-x-16",
-                    )}
+                    className="group grid items-center gap-x-10 gap-y-3 py-6 focus-visible:outline-2 focus-visible:outline-ring sm:grid-cols-[11rem_1fr] lg:grid-cols-[13rem_6fr_5fr]"
                   >
-                    <div className={cn(lead && "lg:col-span-7")}>
-                      <Photo
-                        name={insight.photo}
-                        decorative
-                        sizes="(min-width: 64rem) 56vw, 90vw"
-                        className={cn(
-                          "aspect-[16/10]",
-                          !lead && "lg:aspect-auto lg:h-[24rem]",
-                        )}
-                      />
-                    </div>
-                    <div
-                      className={cn(
-                        "pt-6",
-                        lead && "lg:col-span-5 lg:self-center lg:pt-0",
-                      )}
-                    >
-                      <h2
-                        className={cn(
-                          "font-medium tracking-[-0.03em] group-hover:text-link",
-                          lead
-                            ? "text-heading"
-                            : "text-[clamp(1.5rem,1.2rem+1.1vw,2.25rem)] leading-[1.12]",
-                        )}
-                      >
+                    <Photo
+                      name={insight.photo}
+                      decorative
+                      sizes="13rem"
+                      className="aspect-[16/10] [--notch:1.75rem] max-sm:hidden"
+                    />
+                    <div>
+                      <Meta insight={insight} />
+                      <h2 className="mt-1 text-[clamp(1.375rem,1.2rem+0.8vw,1.875rem)] leading-tight font-medium tracking-[-0.03em] group-hover:text-link">
                         {insight.title}
                       </h2>
-                      <p className="mt-4 max-w-xl text-muted-foreground">
-                        {insight.summary}
-                      </p>
                     </div>
+                    <p className="text-muted-foreground sm:col-start-2 lg:col-start-3">
+                      {insight.summary}
+                    </p>
                   </Link>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
+          </div>
         </section>
         <Closing />
       </PageMotion>

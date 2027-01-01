@@ -6,7 +6,7 @@ import { resourceGroups } from "@/content/resources";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
-  title: "Resources",
+  title: "Official resources",
   description:
     "Official Indian sources for banking, company law, securities, tax, trade and enforcement, collected in one place.",
   path: "/resources",
@@ -17,7 +17,8 @@ export default function Page() {
     <main id="main">
       <PageMotion>
         <PageHeader
-          title="Go to the source"
+          title="Official resources"
+          tagline="Go to the source"
           intro="Rules change, and summaries go out of date. These are the official websites to check. Listing them does not mean they endorse or are connected with GlobalARM."
         />
         <div className="mx-auto max-w-page px-gutter pb-section">
@@ -25,7 +26,7 @@ export default function Page() {
             <section
               key={group.title}
               aria-labelledby={group.title}
-              className="grid gap-x-16 gap-y-6 border-t py-12 lg:grid-cols-12"
+              className="grid gap-x-16 gap-y-6 border-t py-10 lg:grid-cols-12"
             >
               <div className="lg:col-span-4">
                 <h2 id={group.title} className="text-subheading font-bold">

@@ -1,6 +1,6 @@
-import type { Service } from "@/content/types";
+import type { ServiceCopy } from "@/content/types";
 
-export const internationalFinanceServices: Service[] = [
+export const internationalFinanceServices: ServiceCopy[] = [
   {
     slug: "ecb-compliance",
     division: "international-finance",
@@ -9,7 +9,7 @@ export const internationalFinanceServices: Service[] = [
     title: "Borrowing overseas, with compliance planned from the start",
     description:
       "External commercial borrowing (ECB) advisory: route assessment, end-use, documentation, bank coordination and ongoing reporting considerations.",
-    photo: "arch",
+    photo: "port",
     challenge: {
       heading: "The rate is only part of the cost",
       body: [
@@ -394,7 +394,7 @@ export const internationalFinanceServices: Service[] = [
     title: "Choose the market before the market chooses you",
     description:
       "Global expansion advisory for Indian businesses: market research, entry planning, structure, registration coordination and cross-border finance.",
-    photo: "tower",
+    photo: "bridge",
     challenge: {
       heading: "Demand is the easy part to see",
       body: [

@@ -18,7 +18,10 @@ const latitudes = [10, 20, 30].map((value) => ({
 const label =
   "fill-surface-ink-foreground text-[30px] font-medium lg:text-[21px]";
 
-/** The three cities on GlobalARM's card. Not a map of offices or coverage. */
+/**
+ * The three cities on GlobalARM's card, with capital arriving and business going
+ * out. Conceptual: not a map of offices, coverage or transactions.
+ */
 export function RouteMap({ className }: { className?: string }) {
   const scope = useRef<SVGSVGElement>(null);
 
@@ -41,6 +44,7 @@ export function RouteMap({ className }: { className?: string }) {
             strokeDasharray: 1,
             stagger: 0.7,
           })
+          .from("[data-return]", { autoAlpha: 0 }, 1)
           .from(
             "[data-city]:not(:first-of-type)",
             { autoAlpha: 0, stagger: 0.15, duration: 0.2 },
@@ -57,7 +61,7 @@ export function RouteMap({ className }: { className?: string }) {
       viewBox="120 60 720 480"
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label="Map of the Arabian Sea showing Dubai, Mumbai and Pune"
+      aria-label="Map of the Arabian Sea with an arc each way between Dubai and Mumbai, and on to Pune"
       className={className}
     >
       <g className="fill-none stroke-surface-ink-border" strokeWidth="1">
@@ -73,6 +77,14 @@ export function RouteMap({ className }: { className?: string }) {
         <path data-route pathLength={1} d="M232 207C330 120 590 190 672 369" />
         <path data-route pathLength={1} d="M672 369L696 384" />
       </g>
+      <path
+        data-return
+        d="M672 369C560 400 330 360 232 207"
+        className="fill-none stroke-surface-ink-foreground"
+        strokeWidth="2"
+        strokeDasharray="3 9"
+        strokeLinecap="round"
+      />
       <g>
         <g data-city>
           <circle cx="232" cy="207" r="7" className="fill-highlight" />

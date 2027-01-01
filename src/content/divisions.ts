@@ -9,7 +9,7 @@ export const divisions: Division[] = [
       "Raise capital, arrange corporate borrowing, or put existing debt on a workable footing.",
     description:
       "Corporate finance and capital advisory from GlobalARM: financing strategy, credit analysis, loan structuring, syndication and debt restructuring support.",
-    photo: "terraces",
+    photo: "deliberation",
     overview: [
       "The amount a business can borrow is rarely the difficult question. The harder ones are how much it should borrow, on what terms, against which cash flows, and what happens if the plan slips by two quarters.",
       "We work through those questions with promoters and finance teams before a proposal reaches a lender or investor, so the discussion starts from a clear position and not from a term sheet someone else has written.",
@@ -55,7 +55,7 @@ export const divisions: Division[] = [
       "Borrow abroad, invest overseas, or enter a new market with the rules understood first.",
     description:
       "International finance and expansion advisory from GlobalARM: external commercial borrowing, foreign currency bonds, FEMA matters and overseas market entry.",
-    photo: "bridge",
+    photo: "horizon",
     overview: [
       "Crossing a border adds a second set of questions to every financial decision. Which currency does the obligation sit in? Which regulator has a say? Who files what, through whom, and before which step?",
       "We help companies answer them in the right order, so that commercial plans, funding and compliance move together.",
@@ -101,7 +101,7 @@ export const divisions: Division[] = [
       "Buy, sell, merge or raise equity with diligence and valuation working as one.",
     description:
       "Transaction advisory from GlobalARM: buy-side and sell-side support, corporate due diligence, business valuation and deal structuring.",
-    photo: "crossing",
+    photo: "papers",
     overview: [
       "Deals tend to go wrong in the gaps between advisers. The valuation assumes something diligence later disproves. The financing depends on a clause nobody costed. The seller learns about a problem in the data room at the same time as the buyer.",
       "We treat valuation, diligence, structure and funding as one piece of work, so that what is learned in one changes the others while there is still time to act.",
@@ -194,7 +194,7 @@ export const divisions: Division[] = [
       "Plan, forecast, control cash and handle GST with experienced support.",
     description:
       "Virtual CFO, financial planning, GST and manufacturing business advisory from GlobalARM for growing companies.",
-    photo: "lattice",
+    photo: "ledger",
     overview: [
       "Many companies outgrow their finance function before they notice. The books are accurate and filed on time, yet nobody can say with confidence what cash will look like in four months or which product line is carrying the others.",
       "We add that layer: planning, analysis and judgement, sized to what the business needs now.",

@@ -6,7 +6,9 @@ import { Closing } from "@/components/sections/closing";
 import { Credentials } from "@/components/sections/credentials";
 import { Expertise } from "@/components/sections/expertise";
 import { Hero } from "@/components/sections/hero";
+import { Difference } from "@/components/sections/difference";
 import {
+  Engagements,
   InsightsSection,
   Leadership,
   Objectives,
@@ -25,12 +27,14 @@ export default function Page() {
       <Hero />
       <PageMotion>
         <Credentials />
-        <Objectives />
         <Expertise />
+        <Objectives />
+        <Difference />
         <International />
+        <Engagements />
+        <SectorsSection />
         <Approach />
         <Leadership />
-        <SectorsSection />
         <Testimonials />
         <InsightsSection />
         <Closing />

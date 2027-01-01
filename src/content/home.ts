@@ -5,6 +5,8 @@ export type Objective = {
   label: string;
   question: string;
   body: string;
+  /** What the first piece of work usually is. */
+  first: string;
   /** Service slugs, checked against what is published. */
   services: string[];
 };
@@ -15,6 +17,8 @@ export const objectives: Objective[] = [
     label: "Raise capital",
     question: "How much should we raise, and in what form?",
     body: "Settle the purpose, the amount and what the business can service. Then approach lenders or investors with one consistent case.",
+    first:
+      "A short review of the purpose, the amount and what existing cash flow can support.",
     services: ["loan-syndication", "ecb-compliance", "enterprise-valuation"],
   },
   {
@@ -22,6 +26,7 @@ export const objectives: Objective[] = [
     label: "Expand internationally",
     question: "Which market first, and through what structure?",
     body: "Compare countries on the same terms, understand the foreign exchange rules, and fund the move in a way the parent company can support.",
+    first: "One page comparing two or three markets on the same criteria.",
     services: ["global-expansion", "fema-advisory", "ecb-compliance"],
   },
   {
@@ -29,6 +34,8 @@ export const objectives: Objective[] = [
     label: "Buy, sell or merge",
     question: "Is this the right deal at the right price?",
     body: "Bring valuation, due diligence, structure and funding into one conversation, so a finding in one can change the others.",
+    first:
+      "Agreeing what the deal must achieve, and what would make you walk away.",
     services: [
       "mergers-acquisitions",
       "corporate-due-diligence",
@@ -40,6 +47,7 @@ export const objectives: Objective[] = [
     label: "Assess a financial risk",
     question: "What actually happened, and what can be shown?",
     body: "Preserve the record, examine it carefully and learn what the evidence supports before anyone acts on a suspicion.",
+    first: "A confidential call about what has been noticed. No documents yet.",
     services: ["forensic-audit", "corporate-intelligence", "dispute-advisory"],
   },
   {
@@ -47,6 +55,8 @@ export const objectives: Objective[] = [
     label: "Strengthen financial operations",
     question: "Can we see far enough ahead?",
     body: "Add forecasting, cash control and useful reporting to a finance function the business has outgrown.",
+    first:
+      "A look at the current reports, and the questions they cannot answer.",
     services: ["virtual-cfo", "gst-advisory", "manufacturing-consulting"],
   },
   {
@@ -54,36 +64,85 @@ export const objectives: Objective[] = [
     label: "Resolve debt or regulatory pressure",
     question: "What are our options, and how long do we have?",
     body: "Map the obligations, separate the urgent from the important, and prepare a proposal that lenders or authorities can evaluate.",
+    first: "A single list of what is owed, to whom, and by when.",
     services: ["debt-restructuring", "fema-advisory", "dispute-advisory"],
   },
 ];
 
-export const approach: { steps: Point[]; review: string } = {
+export const approach: {
+  steps: (Point & { output: string })[];
+  review: string;
+} = {
   review: "Proposed method. GlobalARM to confirm it matches how they work.",
   steps: [
     {
       title: "Understand",
       detail: "The decision in front of you, and what is driving it.",
+      output: "A clear brief, agreed in writing",
     },
     {
       title: "Assess",
       detail: "The financial context, records and constraints.",
+      output: "The facts, gaps and limits in one place",
     },
     {
       title: "Evaluate",
       detail: "Realistic options, with the risk each one carries.",
+      output: "Options compared on the same terms",
     },
     {
       title: "Structure",
       detail: "A recommended route, with terms, timing and roles.",
+      output: "A recommendation you can take to the board",
     },
     {
       title: "Coordinate",
       detail: "Lenders, counsel, banks and specialists through execution.",
+      output: "One timetable across every party",
     },
     {
       title: "Continue",
       detail: "Ongoing support, where you ask for it.",
+      output: "Follow-up on conditions and reporting",
+    },
+  ],
+};
+
+/** What a hard decision asks for, beside how GlobalARM works. */
+export const differences: {
+  statement: string;
+  rows: { need: string; answer: string }[];
+  review: string;
+} = {
+  review:
+    "Positioning. GlobalARM to confirm each line describes how they work.",
+  statement:
+    "A loan changes what a company is worth. A valuation changes what it can borrow. A border changes both. We advise on the whole decision, because that is how its consequences arrive.",
+  rows: [
+    {
+      need: "Funding, tax, risk and strategy pull in different directions",
+      answer:
+        "One advisory conversation across all of them, so a change in one is tested against the others.",
+    },
+    {
+      need: "Several institutions ask different questions about the same business",
+      answer:
+        "One consistent case, and one point of coordination between lenders, banks, counsel and specialists.",
+    },
+    {
+      need: "Deadlines push everyone towards saying yes",
+      answer:
+        "Costs, conditions and ways it could go wrong, set out before any recommendation.",
+    },
+    {
+      need: "The subject is sensitive inside and outside the company",
+      answer:
+        "We ask only for what each stage requires, and agree how it will be shared.",
+    },
+    {
+      need: "The obligations continue after the signing",
+      answer:
+        "Support with conditions, reporting and follow-up, for as long as you ask for it.",
     },
   ],
 };

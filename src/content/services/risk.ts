@@ -1,6 +1,6 @@
-import type { Service } from "@/content/types";
+import type { ServiceCopy } from "@/content/types";
 
-export const riskServices: Service[] = [
+export const riskServices: ServiceCopy[] = [
   {
     slug: "forensic-audit",
     division: "risk-disputes",

@@ -16,6 +16,19 @@ import spiral from "@/assets/photos/spiral.jpg";
 import terraces from "@/assets/photos/terraces.jpg";
 import tower from "@/assets/photos/tower.jpg";
 
+import interchange from "@/assets/photos/interchange.jpg";
+import railyard from "@/assets/photos/railyard.jpg";
+import silos from "@/assets/photos/silos.jpg";
+import deliberation from "@/assets/photos/deliberation.jpg";
+import horizon from "@/assets/photos/horizon.jpg";
+import port from "@/assets/photos/port.jpg";
+import papers from "@/assets/photos/papers.jpg";
+import site from "@/assets/photos/site.jpg";
+import ledger from "@/assets/photos/ledger.jpg";
+import weld from "@/assets/photos/weld.jpg";
+import pen from "@/assets/photos/pen.jpg";
+import servers from "@/assets/photos/servers.jpg";
+
 // Credits and licences: docs/design/ASSET_INVENTORY.md
 export const photos = {
   arch: { src: arch, alt: "A long arched bridge above open water" },
@@ -35,6 +48,33 @@ export const photos = {
   spiral: { src: spiral, alt: "A spiral staircase seen from below" },
   terraces: { src: terraces, alt: "A stepped facade rising to a corner" },
   tower: { src: tower, alt: "A textured tower seen from the street" },
+  interchange: {
+    src: interchange,
+    alt: "A motorway interchange beside the water, from above",
+  },
+  railyard: {
+    src: railyard,
+    alt: "Railway lines running towards a power station at night",
+  },
+  silos: {
+    src: silos,
+    alt: "Storage tanks and pipework at a processing plant",
+  },
+  deliberation: {
+    src: deliberation,
+    alt: "Three people talking by a window above a city",
+  },
+  horizon: { src: horizon, alt: "Three cargo ships on the horizon" },
+  port: { src: port, alt: "Shipping containers stacked at a port, from above" },
+  papers: { src: papers, alt: "Two people pointing at a clause in a document" },
+  site: {
+    src: site,
+    alt: "A building under construction beneath tower cranes",
+  },
+  ledger: { src: ledger, alt: "Hands making a note in a ring-bound ledger" },
+  weld: { src: weld, alt: "Sparks from a welder joining steel" },
+  pen: { src: pen, alt: "A pen above the signature line of an agreement" },
+  servers: { src: servers, alt: "A row of server cabinets" },
 } as const;
 
 export type PhotoKey = keyof typeof photos;

@@ -15,8 +15,9 @@ export type Feature =
 
 export type Division = {
   slug: string;
+  /** Also the page heading. */
   name: string;
-  /** Page heading. */
+  /** Supporting line under the heading. */
   title: string;
   /** One sentence for menus and lists. */
   summary: string;
@@ -31,11 +32,12 @@ export type Division = {
   review?: string;
 };
 
-export type Service = {
+export type ServiceCopy = {
   slug: string;
   division: string;
   name: string;
   summary: string;
+  /** Supporting line under the heading. */
   title: string;
   description: string;
   photo: PhotoKey;
@@ -52,3 +54,50 @@ export type Service = {
   cta: { heading: string; label: string };
   review?: string;
 };
+
+export type FlowNode = { id: string; title: string; detail?: string };
+
+/** Explains how the work fits together. Conceptual, never data or a forecast. */
+export type Diagram = { heading: string; intro: string } & (
+  | {
+      kind: "flow";
+      /** Read left to right on wide screens, top to bottom on small ones. */
+      stages: FlowNode[][];
+      links: [from: string, to: string, label?: string][];
+      /** Draws a border after this stage, with a name for each side. */
+      border?: { after: number; from: string; to: string };
+    }
+  | {
+      kind: "tracks";
+      phases: string[];
+      rows: {
+        label: string;
+        bars: { from: number; to: number; text: string }[];
+      }[];
+    }
+  | {
+      kind: "range";
+      methods: { title: string; detail: string; from: number; to: number }[];
+      overlap: { from: number; to: number; label: string };
+    }
+  | {
+      kind: "matrix";
+      columns: string[];
+      rows: { label: string; detail: string; marks: boolean[] }[];
+    }
+  | {
+      kind: "horizons";
+      rows: { when: string; title: string; detail: string }[];
+    }
+  | { kind: "ladder"; from: string; to: string; steps: Point[] }
+);
+
+export type ServiceProfile = {
+  /** Page heading: what the service is called, in full. */
+  heading: string;
+  deliverables: string[];
+  applications: { sector: string; detail: string }[];
+  diagram: Diagram;
+};
+
+export type Service = ServiceCopy & ServiceProfile;

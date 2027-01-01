@@ -5,20 +5,20 @@ import { ReviewNote } from "@/components/ui/review-note";
 import { approach } from "@/content/home";
 
 // Each step stands this much higher than the one before it, on wide screens.
-const RISE = 3.75;
+const RISE = 2.75;
 
 export function Approach() {
   const last = approach.steps.length - 1;
   return (
-    <section aria-labelledby="approach" className="py-section">
+    <section aria-labelledby="approach" className="bg-surface-mist py-section">
       <div className="mx-auto max-w-page px-gutter">
-        <div className="relative z-10 max-w-2xl lg:-mb-28">
-          <h2 id="approach" data-motion="lines" className="text-heading">
-            Every step should make the next one easier to take
+        <div className="relative z-10 max-w-2xl lg:-mb-16">
+          <h2 id="approach" className="text-heading">
+            How an engagement moves forward
           </h2>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            The work changes from one engagement to the next. The order rarely
-            does: understand first, recommend second, act third.
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            The work changes, but the order rarely does. Each stage ends with
+            something you can use, whether or not you go further.
           </p>
           <div className="mt-6">
             <ReviewNote>{approach.review}</ReviewNote>
@@ -54,12 +54,15 @@ export function Approach() {
                     <p className="font-bold text-link tabular-nums lg:pt-5">
                       {index + 1}
                     </p>
-                    <div className="lg:mt-8">
+                    <div className="lg:mt-3">
                       <h3 className="text-subheading font-bold">
                         {step.title}
                       </h3>
                       <p className="mt-2 text-muted-foreground">
                         {step.detail}
+                      </p>
+                      <p className="mt-3 border-l-2 border-highlight pl-3 leading-snug">
+                        {step.output}
                       </p>
                     </div>
                   </div>

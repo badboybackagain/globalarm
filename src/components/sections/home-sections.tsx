@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -5,14 +6,19 @@ import {
   ObjectivesTabs,
   type ObjectiveView,
 } from "@/components/sections/objectives";
+import { PointList } from "@/components/sections/service-parts";
+import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Photo } from "@/components/ui/photo";
 import { ReviewNote } from "@/components/ui/review-note";
-import { published } from "@/config/publication";
+import { published, showReviewContent } from "@/config/publication";
+import { engagements, engagementTemplate } from "@/content/engagements";
+import { leadership } from "@/content/leadership";
 import { objectives, testimonials as allTestimonials } from "@/content/home";
 import { insights } from "@/content/insights";
 import { sectors } from "@/content/sectors";
 import { findService, servicePath } from "@/content/services";
+import { cn } from "@/lib/utils";
 
 export function Objectives() {
   const views: ObjectiveView[] = objectives.map(
@@ -33,10 +39,13 @@ export function Objectives() {
     }),
   );
   return (
-    <section aria-labelledby="objectives" className="py-section">
+    <section
+      aria-labelledby="objectives"
+      className="bg-surface-mist py-section"
+    >
       <div className="mx-auto max-w-page px-gutter">
-        <h2 id="objectives" className="mb-10 text-subheading lg:mb-14">
-          What do you need to do?
+        <h2 id="objectives" className="mb-8 text-heading lg:mb-12">
+          Start from what you need to do
         </h2>
         {/* Boundaries let the browser start each block separately. */}
         <Suspense>
@@ -47,32 +56,110 @@ export function Objectives() {
   );
 }
 
+export function Engagements() {
+  const cases = published(engagements);
+  if (!cases.length) {
+    // The agreed layout, for private review. It describes, and invents nothing.
+    return showReviewContent ? (
+      <section aria-labelledby="engagements" className="border-t py-section">
+        <div className="mx-auto max-w-page px-gutter">
+          <h2 id="engagements" className="text-heading">
+            Selected engagements
+          </h2>
+          <div className="mt-4">
+            <ReviewNote>
+              No approved case studies yet. This is what each one must contain.
+            </ReviewNote>
+          </div>
+          <dl className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+            {engagementTemplate.map((part) => (
+              <div key={part.title} className="border-t-2 border-dashed pt-4">
+                <dt className="text-lg font-bold">{part.title}</dt>
+                <dd className="mt-1 text-muted-foreground">{part.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    ) : null;
+  }
+  return (
+    <section aria-labelledby="engagements" className="border-t py-section">
+      <div className="mx-auto max-w-page px-gutter">
+        <h2 id="engagements" className="text-heading">
+          Selected engagements
+        </h2>
+        {cases.map((item) => (
+          <article
+            key={item.slug}
+            className="mt-10 grid gap-x-16 gap-y-6 border-t pt-10 lg:grid-cols-12"
+          >
+            <div className="lg:col-span-5">
+              <Photo
+                name={item.photo}
+                decorative
+                sizes="(min-width: 64rem) 38vw, 90vw"
+                className="aspect-[4/3]"
+              />
+            </div>
+            <div className="lg:col-span-7">
+              <p className="text-link">{item.sector}</p>
+              <h3 className="mt-1 text-heading">{item.title}</h3>
+              <PointList
+                points={[
+                  { title: "Challenge", detail: item.challenge },
+                  { title: "Context", detail: item.context },
+                  { title: "GlobalARM’s role", detail: item.role },
+                  { title: "Approach", detail: item.approach },
+                  { title: "Outcome", detail: item.outcome },
+                ]}
+              />
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Leadership() {
+  const { portrait } = leadership;
   return (
     <section
       aria-labelledby="leadership"
-      className="border-t bg-background pt-section"
+      className="bg-surface-teal surface-dark"
     >
-      <div className="mx-auto grid max-w-page gap-x-10 gap-y-10 px-gutter pb-section lg:grid-cols-12">
-        <h2
-          id="leadership"
-          data-motion="lines"
-          className="text-display lg:col-span-7"
-        >
-          Rahul Dhongde
-        </h2>
-        <div className="self-end lg:col-span-5">
-          <p className="text-subheading">
-            Finance consultant with over 24&nbsp;years in the financial
-            industry.
+      <div className="mx-auto grid max-w-page gap-x-16 gap-y-8 px-gutter py-section lg:grid-cols-12">
+        <div className={portrait ? "lg:col-span-4" : "lg:col-span-5"}>
+          {portrait && (
+            <Image
+              src={portrait}
+              alt={leadership.name}
+              sizes="(min-width: 64rem) 30vw, 90vw"
+              className="mb-8 aspect-[4/5] object-cover notch"
+            />
+          )}
+          <h2 id="leadership" className="text-display">
+            {leadership.name}
+          </h2>
+          <p className="mt-4 text-subheading text-link">
+            {leadership.role}. {leadership.experience}.
           </p>
-          <p className="mt-5 max-w-prose text-muted-foreground">
-            Rahul advises entrepreneurs, growing companies and established
-            businesses on corporate borrowing, strategic financial planning and
-            risk. The work spans loan advisory, credit analysis and structuring,
-            and the financial side of business growth.
-          </p>
-          <ButtonLink href="/about" tone="outline" className="mt-8">
+        </div>
+        <div className={portrait ? "lg:col-span-8" : "lg:col-span-7"}>
+          <div className="grid gap-4 text-lg leading-relaxed">
+            {leadership.biography.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <ul className="mt-7 grid border-t sm:grid-cols-2 sm:gap-x-10">
+            {leadership.areas.map((area) => (
+              <li key={area} className="border-b py-3 font-bold">
+                {area}
+              </li>
+            ))}
+          </ul>
+          <ButtonLink href="/about" tone="outlineInk" className="mt-8">
             About GlobalARM
           </ButtonLink>
         </div>
@@ -82,39 +169,63 @@ export function Leadership() {
 }
 
 export function SectorsSection() {
+  const [lead, ...others] = sectors;
+  // Small screens list the sectors as rows, so five photographs fit in two screens.
+  const tile = (sector: (typeof sectors)[number], large = false) => (
+    <Link
+      href={`/industries#${sector.slug}`}
+      className={cn(
+        "group h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+        large
+          ? "flex flex-col"
+          : "grid grid-cols-[6.5rem_1fr] items-center gap-x-5 sm:block",
+      )}
+    >
+      <div className={large ? "grow" : undefined}>
+        <Photo
+          name={sector.photo}
+          decorative
+          sizes={
+            large
+              ? "(min-width: 64rem) 40vw, 90vw"
+              : "(min-width: 64rem) 32vw, (min-width: 40rem) 45vw, 7rem"
+          }
+          fill={large}
+          className={
+            large
+              ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[26rem]"
+              : "aspect-square [--notch:1.5rem] sm:aspect-[16/9] sm:[--notch:2.5rem] lg:aspect-auto lg:h-46"
+          }
+        />
+      </div>
+      <div className={large ? "pt-4" : "sm:pt-4"}>
+        <h3 className="flex items-center justify-between gap-4 text-subheading font-bold group-hover:text-link">
+          {sector.name}
+          <Arrow className="text-link transition-transform duration-(--duration-base) ease-standard group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </h3>
+        <p className="mt-1 text-muted-foreground">{sector.questions[0]}</p>
+      </div>
+    </Link>
+  );
   return (
-    <section aria-labelledby="sectors" className="pb-section">
-      <div className="mx-auto grid max-w-page gap-x-16 gap-y-10 px-gutter lg:grid-cols-12">
-        <div className="lg:order-2 lg:col-span-6">
-          <Photo
-            name="hall"
-            decorative
-            sizes="(min-width: 64rem) 48vw, 90vw"
-            className="aspect-[4/3] lg:aspect-[5/6] lg:h-[min(86svh,48rem)] lg:w-full"
-          />
-        </div>
-        <div className="self-center lg:col-span-6">
-          <h2 id="sectors" data-motion="lines" className="text-heading">
-            The sector decides which question comes first
-          </h2>
-          <ul className="mt-10 border-t">
-            {sectors.map((sector) => (
-              <li key={sector.slug} className="border-b">
-                <Link
-                  href={`/industries#${sector.slug}`}
-                  className="group block py-5 focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  <span className="text-subheading font-bold group-hover:text-link">
-                    {sector.name}
-                  </span>
-                  <span className="mt-1 block text-muted-foreground">
-                    {sector.questions[0]}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <section aria-labelledby="sectors" className="py-section">
+      <div className="mx-auto max-w-page px-gutter">
+        <h2 id="sectors" className="max-w-[20em] text-heading">
+          The sector decides which question comes first
+        </h2>
+        <ul className="mt-9 grid gap-x-8 gap-y-6 sm:grid-cols-2 sm:gap-y-9 lg:mt-12 lg:grid-cols-12">
+          <li className="sm:col-span-2 lg:col-span-5 lg:row-span-2">
+            {tile(lead, true)}
+          </li>
+          {others.map((sector, index) => (
+            <li
+              key={sector.slug}
+              className={index % 2 ? "lg:col-span-3" : "lg:col-span-4"}
+            >
+              {tile(sector)}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -145,7 +256,7 @@ export function Testimonials() {
           </blockquote>
           {credit(lead)}
         </figure>
-        <div className="mt-16 grid gap-x-16 gap-y-12 border-t border-input/40 pt-12 lg:grid-cols-12">
+        <div className="mt-10 grid gap-x-16 gap-y-10 border-t border-input/40 pt-10 lg:grid-cols-12">
           {others.map((item, index) => (
             <figure
               key={item.organisation}
@@ -173,7 +284,7 @@ export function InsightsSection() {
     <section aria-labelledby="insights" className="py-section">
       <div className="mx-auto max-w-page px-gutter">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="insights" data-motion="lines" className="text-heading">
+          <h2 id="insights" className="text-heading">
             Worth reading before you decide
           </h2>
           <Link
