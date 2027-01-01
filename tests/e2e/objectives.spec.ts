@@ -71,30 +71,49 @@ test("objectives rotate in order, every three seconds, and start again", async (
   expect(log.at(-1)!.heights, "one height, one visible panel").toHaveLength(1);
 });
 
-test("the pointer pauses rotation anywhere inside, and leaving resumes it", async ({
+test("hovering an objective selects it and holds it, and leaving resumes", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "desktop", "Needs a mouse");
   await open(page);
   const root = page.locator("[data-objectives]");
-  const inside = [
-    root.getByRole("tab", { name: names[3] }),
-    root.getByRole("heading", { level: 3 }).first(),
-    root.getByRole("link", { name: "Loan Syndication" }).first(),
-    root.getByRole("button", { name: /automatic changes/ }),
-  ];
-  for (const target of inside) {
-    await target.hover();
+  for (const name of [names[4], names[1], names[3]]) {
+    await root.getByRole("tab", { name }).hover();
+    await expect(selected(page)).toHaveText(name);
     await expect(running(page)).toHaveCount(0);
   }
+  // Still held over the panel and its links.
+  const link = root.getByRole("tabpanel").getByRole("link").last();
+  await link.hover();
+  await expect(running(page)).toHaveCount(0);
   await page.waitForTimeout(3400);
-  await expect(selected(page)).toHaveText(names[0]);
+  await expect(selected(page)).toHaveText(names[3]);
 
   await page.mouse.move(2, 2);
   await expect(running(page)).toBeVisible();
   await page.waitForTimeout(2300);
+  await expect(selected(page)).toHaveText(names[3]);
+  await expect(selected(page)).toHaveText(names[4], { timeout: 2000 });
+});
+
+test("a pointer that only crosses a row does not select it", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "desktop", "Needs a mouse");
+  await open(page);
+  // Enters and leaves within one task, far quicker than the delay.
+  await page.getByRole("tab", { name: names[2] }).evaluate((node) => {
+    const options = { bubbles: true, pointerType: "mouse" };
+    node.dispatchEvent(new PointerEvent("pointerover", options));
+    node.dispatchEvent(
+      new PointerEvent("pointerout", {
+        ...options,
+        relatedTarget: document.body,
+      }),
+    );
+  });
+  await page.waitForTimeout(400);
   await expect(selected(page)).toHaveText(names[0]);
-  await expect(selected(page)).toHaveText(names[1], { timeout: 2000 });
 });
 
 test("choosing an objective shows it, and rotation continues from there", async ({
@@ -129,24 +148,20 @@ test("choosing an objective shows it, and rotation continues from there", async 
   await expect(selected(page)).toHaveText(names[4], { timeout: 4500 });
 });
 
-test("keyboard focus pauses rotation, and the control stops it", async ({
+test("keyboard focus pauses rotation until it leaves", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "desktop", "Needs a keyboard");
   await open(page);
-  const control = page.getByRole("button", { name: /automatic changes/ });
-  await control.focus();
-  await page.keyboard.press("Shift+Tab");
+  const first = page.getByRole("tab", { name: names[0] });
+  await first.focus();
   await page.keyboard.press("Tab");
-  await expect(control).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(first).toBeFocused();
   await expect(running(page)).toHaveCount(0);
-  await page.keyboard.press("Enter");
-  await expect(control).toHaveText("Play automatic changes");
-  await control.blur();
   await page.waitForTimeout(3400);
   await expect(selected(page)).toHaveText(names[0]);
-  await control.click();
-  await page.mouse.move(2, 2);
+  await first.blur();
   await expect(running(page)).toBeVisible();
 });
 
@@ -192,20 +207,16 @@ test("rotation stops off screen, in a hidden tab and behind another page", async
   await expect(running(page)).toBeVisible();
 });
 
-test("people who prefer reduced motion choose when it moves", async ({
+test("nothing moves by itself for people who prefer reduced motion", async ({
   browser,
 }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto("/");
   await page.locator("[data-objectives]").scrollIntoViewIfNeeded();
-  const control = page.getByRole("button", { name: "Play automatic changes" });
-  await expect(control).toBeVisible();
   await page.waitForTimeout(3400);
   await expect(selected(page)).toHaveText(names[0]);
-  await control.click();
-  await expect(
-    page.getByRole("button", { name: "Pause automatic changes" }),
-  ).toBeVisible();
+  await page.getByRole("tab", { name: names[2] }).click();
+  await expect(selected(page)).toHaveText(names[2]);
   await context.close();
 });

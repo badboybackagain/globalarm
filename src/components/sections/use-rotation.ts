@@ -27,8 +27,7 @@ const onVisibilityChange = (notify: () => void) => {
  * elsewhere, while the element is off screen, and while the browser tab is hidden.
  * Each wait ends with a full new interval, and so does a change of `step`.
  *
- * Spread `bind` on the element. `playing` is the visitor's own choice. It starts off
- * for people who prefer reduced motion.
+ * Spread the result on the element. It never runs for people who prefer reduced motion.
  */
 export function useRotation({
   step,
@@ -40,7 +39,6 @@ export function useRotation({
   delay: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [choice, setChoice] = useState<boolean | null>(null);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [touched, setTouched] = useState(false);
@@ -56,9 +54,8 @@ export function useRotation({
     () => false,
   );
 
-  const playing = choice ?? !reduced;
   const running =
-    playing && inView && !hovered && !focused && !touched && !tabHidden;
+    !reduced && inView && !hovered && !focused && !touched && !tabHidden;
 
   useEffect(() => {
     if (!running) return;
@@ -89,25 +86,18 @@ export function useRotation({
   }, []);
 
   return {
-    playing,
-    toggle: () => {
-      setChoice(!playing);
-      setTouched(false);
-    },
-    bind: {
-      ref,
-      "data-running": running ? "" : undefined,
-      onPointerEnter: (event: PointerEvent) =>
-        event.pointerType !== "touch" && setHovered(true),
-      onPointerLeave: (event: PointerEvent) =>
-        event.pointerType !== "touch" && setHovered(false),
-      onPointerDown: (event: PointerEvent) =>
-        event.pointerType === "touch" && setTouched(true),
-      // A mouse click also moves focus. Only visible, keyboard focus counts.
-      onFocus: (event: FocusEvent) =>
-        setFocused(event.target.matches(":focus-visible")),
-      onBlur: (event: FocusEvent) =>
-        !event.currentTarget.contains(event.relatedTarget) && setFocused(false),
-    },
+    ref,
+    "data-running": running ? "" : undefined,
+    onPointerEnter: (event: PointerEvent) =>
+      event.pointerType !== "touch" && setHovered(true),
+    onPointerLeave: (event: PointerEvent) =>
+      event.pointerType !== "touch" && setHovered(false),
+    onPointerDown: (event: PointerEvent) =>
+      event.pointerType === "touch" && setTouched(true),
+    // A mouse click also moves focus. Only visible, keyboard focus counts.
+    onFocus: (event: FocusEvent) =>
+      setFocused(event.target.matches(":focus-visible")),
+    onBlur: (event: FocusEvent) =>
+      !event.currentTarget.contains(event.relatedTarget) && setFocused(false),
   };
 }

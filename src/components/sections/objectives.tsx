@@ -1,8 +1,7 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useRotation } from "@/components/sections/use-rotation";
 import { Arrow } from "@/components/ui/arrow";
@@ -19,12 +18,12 @@ export type ObjectiveView = {
 };
 
 const INTERVAL = 3000;
+/** Long enough to cross other rows on the way to the panel without choosing them. */
+const HOVER_DELAY = 100;
 
 export function ObjectivesTabs({
-  heading,
   objectives,
 }: {
-  heading: ReactNode;
   objectives: ObjectiveView[];
 }) {
   const [active, setActive] = useState(objectives[0].id);
@@ -36,30 +35,24 @@ export function ObjectivesTabs({
       }),
     [objectives],
   );
-  const { playing, toggle, bind } = useRotation({
+  const rotation = useRotation({
     step: active,
     next,
     delay: INTERVAL,
   });
-  const Icon = playing ? Pause : Play;
+
+  const hover = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(hover.current), []);
 
   return (
-    <div {...bind} data-objectives>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 lg:mb-7">
-        {heading}
-        <button
-          type="button"
-          onClick={toggle}
-          className="-ml-1 inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 text-caption text-muted-foreground transition-colors duration-(--duration-fast) hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          {/* Swapping an icon under the pointer would lose its leave event. */}
-          <Icon aria-hidden="true" className="pointer-events-none size-4" />
-          {playing ? "Pause automatic changes" : "Play automatic changes"}
-        </button>
-      </div>
+    <div {...rotation} data-objectives>
       <Tabs
         value={active}
-        onValueChange={setActive}
+        onValueChange={(id) => {
+          // A click or key press wins over a hover still waiting to take effect.
+          clearTimeout(hover.current);
+          setActive(id);
+        }}
         orientation="vertical"
         className="grid gap-y-5 lg:grid-cols-12 lg:gap-x-10"
       >
@@ -71,10 +64,18 @@ export function ObjectivesTabs({
             <TabsTrigger
               key={objective.id}
               value={objective.id}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "touch") return;
+                hover.current = setTimeout(
+                  () => setActive(objective.id),
+                  HOVER_DELAY,
+                );
+              }}
+              onPointerLeave={() => clearTimeout(hover.current)}
               className="group relative flex min-h-11 w-full cursor-pointer items-center py-1.5 pl-[1.3em] text-left text-[clamp(1.25rem,0.98rem+1.05vw,1.75rem)] leading-tight font-medium tracking-[-0.03em] text-muted-foreground transition-colors duration-(--duration-fast) hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring data-active:text-foreground"
             >
               {/* The arrow's column is always there, so nothing shifts sideways. */}
-              <Arrow className="absolute left-0 size-[0.72em] -translate-x-1 translate-y-1 text-highlight opacity-0 transition-[opacity,translate] duration-(--duration-fast) ease-standard group-hover:translate-0 group-hover:opacity-50 group-data-active:translate-0 group-data-active:opacity-100 motion-reduce:transition-none" />
+              <Arrow className="absolute left-0 size-[0.72em] -translate-x-1 translate-y-1 text-highlight opacity-0 transition-[opacity,translate] duration-(--duration-fast) ease-standard group-data-active:translate-0 group-data-active:opacity-100 motion-reduce:transition-none" />
               {objective.label}
             </TabsTrigger>
           ))}
