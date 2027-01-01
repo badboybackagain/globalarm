@@ -36,9 +36,9 @@ adding more.
 
 ## Performance
 
-- Animate `transform` and `opacity`. `clip-path` is allowed for photograph reveals
-  only. Avoid width, height, top, left and filters.
-- The first text on a page must not wait for a script on small screens.
+- Animate `transform` and `opacity`. `clip-path` is allowed for photographs and
+  diagram lines only. Avoid width, height, top, left and filters.
+- Headings never animate, and no text waits for a script to become visible.
 - Read layout first, then write. Never alternate the two in a loop.
 - Set `will-change` just before a heavy animation and clear it afterwards.
 - Aim for 60 fps on a mid-range Android phone, and no layout shift.

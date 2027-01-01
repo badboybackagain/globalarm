@@ -73,7 +73,7 @@ lists the folders planned for later.
 - Server secrets never use the `NEXT_PUBLIC_` prefix.
 - Validate all input on the server. Never log credentials or enquiry content.
 - Unapproved copy needs a `review` field in `src/content`. Never remove one, or set
-  `SITE_INDEXING`, without the owner's approval.
+  `SITE_INDEXING` or `SHOW_REVIEW_CONTENT` on a host, without the owner's approval.
 - Enquiry forms must not ask for financial records or identity documents.
 
 ## Database

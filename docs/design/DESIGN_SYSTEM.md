@@ -14,6 +14,7 @@ confirms them.
 | White       | `#F6F8F7` | n/a                  | Page background                            |
 | Mist        | `#E3EAE8` | n/a                  | Alternate sections, `bg-surface-mist`      |
 | Deep        | `#02222E` | n/a                  | Footer, `bg-surface-deep`                  |
+| Deep teal   | `#004f63` | Derived              | Leadership, diagrams, `bg-surface-teal`    |
 | Slate       | `#52646B` | n/a                  | Secondary text                             |
 
 The PDF column is an on-screen conversion of the print artwork (CMYK 90/35/25/0
@@ -37,6 +38,10 @@ digital values. The logo files keep the converted artwork colours.
 Use semantic classes: `bg-background`, `text-foreground`,
 `text-muted-foreground`, `text-link`, `bg-highlight`, `bg-surface-ink`.
 
+On a dark section add `surface-dark` beside the background class. It changes what the
+semantic classes mean (text, muted text, links, borders), so components need no dark
+variant. Muted text and links on it pass 4.5:1, including on diagram boxes.
+
 There is one light theme. `chart` and `sidebar` tokens from shadcn were removed;
 add them back if a component needs them.
 
@@ -52,7 +57,7 @@ tracking.
 | ------------- | -------------------------------------------------------------- |
 | Widths        | `max-w-page` 90rem, `max-w-content` 72rem, `max-w-prose` 42rem |
 | Side padding  | `px-gutter`                                                    |
-| Section space | `py-section`                                                   |
+| Section space | `py-section`, 3.5rem to 6.5rem                                 |
 | Radius        | `rounded-sm` 2px, `-md` 4px, `-lg` 6px, `-xl` 8px              |
 | Shadow        | `shadow-raised`, `shadow-overlay`                              |
 

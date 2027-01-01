@@ -1,13 +1,14 @@
 # Component inventory
 
-| Component                                                  | Source                                             | Changes made                                                | Used by                 |
-| ---------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- | ----------------------- |
-| `ui/navigation-menu`                                       | shadcn/ui, Base UI (MIT)                           | One full-width panel hung from the header, our tokens       | Desktop header          |
-| `ui/accordion`                                             | shadcn/ui, Base UI (MIT)                           | Our type and rules, plus sign, choice of heading level      | FAQs, `/services`, menu |
-| `ui/tabs`                                                  | shadcn/ui, Base UI (MIT)                           | Behaviour only. Styled where used                           | Homepage objectives     |
-| `ui/dialog`                                                | shadcn/ui, Base UI (MIT)                           | Full-screen panel, no overlay                               | Mobile menu             |
-| `sections/expertise-index`                                 | Pattern from Shadcn Space accordion-05 (free, MIT) | Idea only: image and links open with each row. Code is ours | `/services`             |
-| `ui/button-link`, `ui/arrow`, `ui/photo`, `ui/arrow-shape` | Ours                                               |                                                             | Everywhere              |
+| Component                                                  | Source                   | Changes made                                               | Used by             |
+| ---------------------------------------------------------- | ------------------------ | ---------------------------------------------------------- | ------------------- |
+| `ui/navigation-menu`                                       | shadcn/ui, Base UI (MIT) | One full-width panel hung from the header, our tokens      | Desktop header      |
+| `ui/accordion`                                             | shadcn/ui, Base UI (MIT) | Our type and rules, plus sign, choice of heading level     | FAQs, mobile menu   |
+| `ui/tabs`                                                  | shadcn/ui, Base UI (MIT) | Behaviour only. Styled where used                          | Homepage objectives |
+| `ui/dialog`                                                | shadcn/ui, Base UI (MIT) | Full-screen panel, no overlay                              | Mobile menu         |
+| `sections/expertise-panels`                                | Ours                     | Sideways panels on wide screens, a downward list on others | Homepage            |
+| `sections/diagram`                                         | Ours                     | Six kinds: flow, tracks, range, matrix, horizons, ladder   | Service pages       |
+| `ui/button-link`, `ui/arrow`, `ui/photo`, `ui/arrow-shape` | Ours                     |                                                            | Everywhere          |
 
 Shadcn Space page blocks (navbars, heroes, testimonials, contact sections) are paid
 or full layouts, so none is installed.

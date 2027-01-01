@@ -26,7 +26,7 @@ sujal-dev -> pull request -> CI -> main -> Enhance build and migrate -> live
 | `@next/env` loads settings                 | Prisma reads `.env.local` exactly as Next.js does.                                              |
 | Generated client not in Git                | It is rebuilt before `dev`, `build` and `typecheck`.                                            |
 | `overrides` for `effect` and `mysql2`      | Security fixes for packages inside the Prisma command line tool.                                |
-| `review` field decides publication         | One place to approve content. Checked at build, so hidden pages do not exist in production.     |
+| `review` field decides publication         | One place to approve content. Checked at build, so hidden pages do not exist.                   |
 | Contact form does not submit               | No backend or privacy process is approved. It prepares an email in the visitor's own program.   |
 | `Suspense` around homepage blocks          | Lets phones start the page in short steps instead of one long one.                              |
 | Skills excluded from Tailwind scanning     | They added about 1 MB of unused CSS.                                                            |
