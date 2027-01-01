@@ -10,10 +10,11 @@ const sample = [
   "/services/ecb-compliance",
   "/services/forensic-audit",
   "/services/enterprise-valuation",
-  "/services/wealth-management",
+  "/services/mergers-acquisitions",
+  "/services/corporate-due-diligence",
+  "/services/dispute-advisory",
+  "/services/virtual-cfo",
   "/industries",
-  "/insights",
-  "/insights/due-diligence-questions",
   "/resources",
   "/contact",
   "/privacy",
@@ -92,12 +93,18 @@ test("every internal link works, with its own title and description", async ({
     const [target, hash] = anchor.split("#");
     expect(ids.get(target), anchor).toContain(`id="${hash}"`);
   }
-  // Home, 6 divisions, 15 services, 7 articles and 8 other pages.
-  expect(seen.size).toBe(37);
+  // Home, 5 areas, 15 services and 7 other pages. Drafts are not among them.
+  expect(seen.size).toBe(28);
 });
 
 test("unknown addresses return a helpful 404", async ({ page }) => {
-  for (const path of ["/nothing-here", "/services/none", "/insights/none"]) {
+  for (const path of [
+    "/nothing-here",
+    "/services/none",
+    "/services/wealth-management",
+    "/insights",
+    "/insights/due-diligence-questions",
+  ]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "This page is not here",
@@ -181,7 +188,7 @@ test("objectives respond to arrow keys", async ({ page }) => {
     page.getByRole("tab", { name: "Expand internationally" }),
   ).toHaveAttribute("aria-selected", "true");
   await expect(
-    page.getByRole("heading", { name: "Which market first" }),
+    page.getByRole("heading", { name: /Which market first/ }),
   ).toBeVisible();
 });
 
@@ -245,17 +252,9 @@ test("reduced motion shows everything at once", async ({ browser }) => {
   await context.close();
 });
 
-test("motion cleans up after itself across navigation", async ({
-  page,
-}, info) => {
+test("motion cleans up after itself across navigation", async ({ page }) => {
   const problems = watch(page);
   await page.goto("/");
-  await expect(page.locator("[data-intro-done]")).toHaveCount(
-    info.project.name === "desktop" ? 1 : 0,
-  );
-  await page.waitForTimeout(2600);
-  // The headline is plain text again once it has played.
-  await expect(page.locator("h1 .split-line")).toHaveCount(0);
   for (let i = 0; i < 2; i++) {
     await page
       .getByRole("main")
@@ -265,11 +264,103 @@ test("motion cleans up after itself across navigation", async ({
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
     await expect(
-      page.getByRole("heading", { name: "Financial clarity" }),
+      page.getByRole("heading", { level: 1, name: /^Corporate finance for/ }),
     ).toBeVisible();
   }
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
   expect(problems).toEqual([]);
+});
+
+test("every heading is readable while the page is still loading scripts", async ({
+  page,
+}) => {
+  // No script arrives, and animations are allowed: the slowest realistic start.
+  await page.route(/\/_next\/static\/.*\.js/, (route) => route.abort());
+  await page.goto("/");
+  const hidden = await page.evaluate(
+    () =>
+      [...document.querySelectorAll<HTMLElement>("main h1, main h2")].filter(
+        (node) => {
+          const style = getComputedStyle(node);
+          return (
+            style.opacity !== "1" ||
+            style.visibility !== "visible" ||
+            style.clipPath !== "none"
+          );
+        },
+      ).length,
+  );
+  expect(hidden).toBe(0);
+});
+
+test("service pages are headed by the service's own name", async ({ page }) => {
+  for (const [slug, name] of [
+    ["loan-syndication", "Loan Syndication & Corporate Borrowing Advisory"],
+    ["ecb-compliance", "External Commercial Borrowing & ECB Compliance"],
+    ["virtual-cfo", "Virtual CFO & Strategic Financial Advisory"],
+  ]) {
+    await page.goto(`/services/${slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+    await expect(page).toHaveTitle(new RegExp(`^${name}`));
+  }
+});
+
+test("no diagram label is cut off", async ({ page }) => {
+  for (const slug of [
+    "debt-restructuring",
+    "fema-advisory",
+    "forensic-audit",
+    "mergers-acquisitions",
+  ]) {
+    await page.goto(`/services/${slug}`);
+    const cut = await page
+      .locator("section[aria-labelledby=diagram]")
+      .evaluate((section) =>
+        [...section.querySelectorAll("li, dd > span")]
+          .filter(
+            (box) =>
+              box.clientWidth > 0 &&
+              (box.scrollWidth > box.clientWidth + 1 ||
+                box.scrollHeight > box.clientHeight + 1),
+          )
+          .map((box) => box.textContent),
+      );
+    expect(cut, slug).toEqual([]);
+  }
+});
+
+test("expertise panels open one at a time and lead to services", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const first = page.getByRole("button", { name: /^Corporate Finance/ });
+  const other = page.getByRole("button", { name: /^Transactions/ });
+  const link = page
+    .locator("#panel-transactions-valuation")
+    .getByRole("link", { name: "Mergers & Acquisitions" });
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(link).toBeHidden();
+  await other.focus();
+  await page.keyboard.press("Enter");
+  await expect(other).toHaveAttribute("aria-expanded", "true");
+  await expect(first).toHaveAttribute("aria-expanded", "false");
+  await link.click();
+  await expect(page).toHaveURL(/mergers-acquisitions$/);
+});
+
+test("nothing awaiting approval reaches the public site", async ({
+  request,
+}, info) => {
+  test.skip(info.project.name !== "desktop", "Same HTML on every device");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)];
+  expect(paths.length).toBeGreaterThan(20);
+  for (const [, path] of paths) {
+    const html = await (await request.get(path || "/")).text();
+    expect(html, path).not.toMatch(
+      /review draft|editorial draft|wealth management|testimonial|no approved case|minute read/i,
+    );
+  }
 });
 
 test("without JavaScript, content shows and the form leaks nothing", async ({
@@ -280,7 +371,13 @@ test("without JavaScript, content shows and the form leaks nothing", async ({
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "A border changes" }),
+    page.getByRole("heading", { name: /^International finance, with both/ }),
+  ).toBeVisible();
+  // Every expertise panel is open, so no service is out of reach.
+  await expect(
+    page
+      .locator("#panel-strategic-finance")
+      .getByRole("link", { name: "Virtual CFO" }),
   ).toBeVisible();
   await page.goto("/contact");
   await page.getByLabel("Name", { exact: true }).fill("Asha Rao");
