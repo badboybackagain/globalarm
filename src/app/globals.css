@@ -119,7 +119,7 @@
 
 @theme {
   /* Large sizes are medium weight: Satoshi is strongest big, tight and calm. */
-  --text-title: clamp(2.125rem, 1.6rem + 2vw, 3.375rem);
+  --text-title: clamp(2.125rem, 1.6rem + 2vw, 4rem);
   --text-title--line-height: 1.04;
   --text-title--letter-spacing: -0.04em;
   --text-title--font-weight: 500;

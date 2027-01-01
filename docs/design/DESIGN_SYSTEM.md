@@ -51,7 +51,7 @@ add them back if a component needs them.
 `text-caption`. The first three scale with the viewport and set their own weight, line height and
 tracking.
 
-Every page heading (`h1`), the homepage included, uses `text-title`: 34 to 54 px. Every
+Every page heading (`h1`), the homepage included, uses `text-title`: 34 to 64 px. Every
 section heading (`h2`) uses `text-heading`: 28 to 40 px. Do not enlarge one page.
 
 ## Layout, shape and depth

@@ -38,15 +38,19 @@ export function Objectives() {
   return (
     <section
       aria-labelledby="objectives"
-      className="bg-surface-mist py-section"
+      className="bg-surface-mist py-11 lg:py-16"
     >
       <div className="mx-auto max-w-page px-gutter">
-        <h2 id="objectives" className="mb-8 text-heading lg:mb-12">
-          Start from what you need to do
-        </h2>
         {/* Boundaries let the browser start each block separately. */}
         <Suspense>
-          <ObjectivesTabs objectives={views} />
+          <ObjectivesTabs
+            objectives={views}
+            heading={
+              <h2 id="objectives" className="text-heading">
+                Start from what you need to do
+              </h2>
+            }
+          />
         </Suspense>
       </div>
     </section>
