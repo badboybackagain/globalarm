@@ -1,40 +1,28 @@
 import Image from "next/image";
 
+import placeholder from "@/assets/photos/portrait-placeholder.jpg";
 import { leadership } from "@/content/leadership";
-import { cn } from "@/lib/utils";
 
 /**
- * The supplied photograph, or a plain silhouette until there is one. Never put a
- * stock or generated face here: it would be taken for the person named beside it.
+ * The supplied photograph, or a labelled stand-in until there is one. The stand-in
+ * shows no face on purpose: a recognisable stranger would be taken for the person
+ * named beside it. Shown whole, without the corner cut other photographs have.
  */
-export function Portrait({ className }: { className?: string }) {
-  const frame = cn("aspect-[4/5] w-full max-w-60 notch lg:max-w-sm", className);
-  if (leadership.portrait) {
-    return (
-      <Image
-        src={leadership.portrait}
-        alt={leadership.name}
-        sizes="24rem"
-        className={cn(frame, "object-cover")}
-      />
-    );
-  }
+export function Portrait() {
+  const { portrait } = leadership;
   return (
-    <div
-      data-portrait-placeholder
-      className={cn(frame, "relative overflow-hidden bg-foreground/10")}
-    >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 400 500"
-        className="absolute inset-0 size-full fill-foreground/20"
-      >
-        <circle cx="200" cy="200" r="74" />
-        <path d="M44 500c0-112 64-188 156-188s156 76 156 188z" />
-      </svg>
-      <p className="absolute top-5 right-5 text-caption text-muted-foreground">
-        Photograph to follow
-      </p>
-    </div>
+    <figure className="w-full max-w-60 lg:max-w-sm">
+      <Image
+        src={portrait ?? placeholder}
+        alt={portrait ? leadership.name : ""}
+        sizes="(min-width: 64rem) 24rem, 15rem"
+        className="h-auto w-full"
+      />
+      {!portrait && (
+        <figcaption className="mt-2 text-caption text-muted-foreground">
+          Placeholder photograph
+        </figcaption>
+      )}
+    </figure>
   );
 }

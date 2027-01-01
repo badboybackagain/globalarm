@@ -52,6 +52,10 @@ them at up to about 700 px, never full width.
 | `ledger.jpg`  | Notes in a ledger                                 | rawpixel.com/image/5917619 | Strategic finance          |
 | `servers.jpg` | Server cabinets, cropped to remove a maker's name | rawpixel.com/image/6042704 | Software                   |
 
+`portrait-placeholder.jpg` stands in for the leadership portrait, and is labelled as a
+placeholder. By Thong Vo, unsplash.com/photos/g28MgVK85bQ, Unsplash licence. It shows no
+face. Setting `portrait` in `src/content/leadership.ts` replaces it.
+
 `silos.jpg` is cropped to remove a company name. New photographs were resized, toned and
 saved as progressive JPEG. Next.js then serves each screen a smaller modern format.
 
