@@ -129,12 +129,21 @@ test("the expertise menu works from the keyboard", async ({ page }, info) => {
   const trigger = page.getByRole("button", { name: "Expertise" });
   await trigger.focus();
   await page.keyboard.press("Enter");
-  const link = page.getByRole("link", { name: "Virtual CFO" }).first();
+  // Tab reaches each area, which shows its services.
+  const panel = page.locator("[data-expertise-panel]");
+  const area = panel.getByRole("link", { name: "Strategic Finance" });
+  const link = panel.getByRole("link", { name: "Virtual CFO" });
+  await expect(area).toBeVisible();
+  await expect(link).toBeHidden();
+  await area.focus();
   await expect(link).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(trigger).toBeFocused();
   await page.keyboard.press("Enter");
+  await area.hover();
   await link.click();
   await expect(page).toHaveURL(/virtual-cfo$/);
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -279,4 +288,22 @@ test("without JavaScript, content shows and the form leaks nothing", async ({
   await page.waitForTimeout(300);
   expect(page.url()).toMatch(/\/contact$/);
   await context.close();
+});
+
+test("the header steps aside when reading down and returns", async ({
+  page,
+}) => {
+  await page.goto("/services/forensic-audit");
+  const header = page.getByRole("banner");
+  const bottom = async () => {
+    const box = (await header.boundingBox())!;
+    return box.y + box.height;
+  };
+  // The first scroll only confirms that the page is ready.
+  await page.evaluate(() => scrollTo({ top: 400, behavior: "instant" }));
+  await expect(header).toHaveAttribute("data-scrolled");
+  await page.evaluate(() => scrollTo({ top: 1500, behavior: "instant" }));
+  await expect.poll(bottom).toBeLessThanOrEqual(0);
+  await page.evaluate(() => scrollTo({ top: 1300, behavior: "instant" }));
+  await expect.poll(bottom).toBeGreaterThan(60);
 });

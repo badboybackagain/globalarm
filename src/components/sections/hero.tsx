@@ -8,7 +8,7 @@ import { photos } from "@/content/photos";
 export function Hero() {
   return (
     <HeroMotion>
-      <section className="relative overflow-clip [--hero:clamp(36rem,calc(100svh-4.75rem),60rem)] lg:min-h-(--hero)">
+      <section className="relative overflow-clip [--hero:clamp(36rem,calc(100svh-5.5rem),60rem)] lg:min-h-(--hero)">
         <ArrowClip id="hero-arrow" />
         <div className="relative z-10 mx-auto flex max-w-page flex-col px-gutter pt-10 lg:min-h-(--hero) lg:justify-between lg:pt-[clamp(2.5rem,7svh,5.5rem)] lg:pb-14">
           <h1 data-intro className="max-w-[9.6em] text-display">

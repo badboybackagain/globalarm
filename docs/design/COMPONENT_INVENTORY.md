@@ -2,7 +2,7 @@
 
 | Component                                                  | Source                                             | Changes made                                                | Used by                 |
 | ---------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- | ----------------------- |
-| `ui/navigation-menu`                                       | shadcn/ui, Base UI (MIT)                           | Reduced to the header's needs, our tokens, no indicator     | Desktop header          |
+| `ui/navigation-menu`                                       | shadcn/ui, Base UI (MIT)                           | One full-width panel hung from the header, our tokens       | Desktop header          |
 | `ui/accordion`                                             | shadcn/ui, Base UI (MIT)                           | Our type and rules, plus sign, choice of heading level      | FAQs, `/services`, menu |
 | `ui/tabs`                                                  | shadcn/ui, Base UI (MIT)                           | Behaviour only. Styled where used                           | Homepage objectives     |
 | `ui/dialog`                                                | shadcn/ui, Base UI (MIT)                           | Full-screen panel, no overlay                               | Mobile menu             |

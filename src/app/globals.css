@@ -60,6 +60,7 @@
 
   --duration-fast: 160ms;
   --duration-base: 280ms;
+  --duration-menu: 420ms;
   --duration-slow: 600ms;
   --duration-cinematic: 1200ms;
 
@@ -243,5 +244,26 @@
   }
   to {
     clip-path: polygon(0 -100%, 200% 100%, 0 100%);
+    visibility: visible;
+  }
+}
+
+/* Colour that fills in the direction of the logo's arrow, and drains back. */
+.arrow-fill {
+  clip-path: polygon(0 100%, 0 100%, 0 100%);
+  visibility: hidden;
+  transition:
+    clip-path var(--duration-menu) var(--ease-entrance),
+    visibility var(--duration-menu);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover > .arrow-fill {
+    clip-path: polygon(0 -100%, 200% 100%, 0 100%);
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrow-open {
+    animation: wipe 700ms var(--ease-entrance) both;
   }
 }

@@ -1,12 +1,13 @@
 "use client";
 
 import { NavigationMenu as Primitive } from "@base-ui/react/navigation-menu";
-import type { ComponentPropsWithRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-// shadcn/ui navigation-menu (Base UI), reduced to what the header uses and
-// restyled with GlobalARM tokens.
+// shadcn/ui navigation-menu (Base UI), reduced to one full-width panel that
+// hangs from the header and is restyled with GlobalARM tokens.
+
+const headerElement = () => document.querySelector("[data-site-header]");
 
 function NavigationMenu({
   className,
@@ -14,18 +15,21 @@ function NavigationMenu({
   ...props
 }: Primitive.Root.Props) {
   return (
-    <Primitive.Root className={cn("relative", className)} {...props}>
+    <Primitive.Root className={className} {...props}>
       {children}
       <Primitive.Portal>
+        <Primitive.Backdrop className="fixed inset-0 z-30 bg-surface-deep/45 transition-opacity duration-(--duration-base) ease-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <Primitive.Positioner
+          anchor={headerElement}
+          positionMethod="fixed"
           side="bottom"
-          align="center"
-          sideOffset={18}
-          collisionPadding={24}
-          className="z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) before:absolute before:inset-x-0 before:-top-5 before:h-5"
+          align="start"
+          collisionPadding={0}
+          collisionAvoidance={{ side: "none", align: "none" }}
+          className="z-40 w-(--anchor-width)"
         >
-          <Primitive.Popup className="relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) bg-popover text-popover-foreground shadow-overlay transition-[opacity,transform] duration-(--duration-base) ease-entrance data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-ending-style:duration-(--duration-fast) data-starting-style:-translate-y-2 data-starting-style:opacity-0 motion-reduce:data-ending-style:translate-y-0 motion-reduce:data-starting-style:translate-y-0">
-            <Primitive.Viewport className="relative size-full overflow-hidden" />
+          <Primitive.Popup className="max-h-(--available-height) w-full overflow-y-auto overscroll-contain bg-surface-ink text-surface-ink-foreground transition-[clip-path,opacity] duration-(--duration-menu) ease-entrance [clip-path:inset(0)] data-ending-style:opacity-0 data-ending-style:duration-(--duration-fast) data-starting-style:[clip-path:inset(0_0_100%_0)] motion-reduce:transition-none">
+            <Primitive.Viewport className="w-full" />
           </Primitive.Popup>
         </Primitive.Positioner>
       </Primitive.Portal>
@@ -33,22 +37,13 @@ function NavigationMenu({
   );
 }
 
-function NavigationMenuList({
-  className,
-  ...props
-}: ComponentPropsWithRef<typeof Primitive.List>) {
-  return (
-    <Primitive.List
-      className={cn("flex list-none items-center", className)}
-      {...props}
-    />
-  );
-}
-
+const NavigationMenuList = Primitive.List;
 const NavigationMenuItem = Primitive.Item;
+const NavigationMenuContent = Primitive.Content;
+const NavigationMenuLink = Primitive.Link;
 
 const navItemStyle =
-  "relative inline-flex h-11 items-center gap-1.5 px-4 text-base font-medium text-foreground outline-offset-0 transition-colors duration-(--duration-fast) hover:text-link focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:text-link";
+  "inline-flex h-full items-center gap-1.5 px-3 font-medium whitespace-nowrap text-foreground transition-colors duration-(--duration-fast) hover:text-link focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring xl:px-4.5";
 
 function NavigationMenuTrigger({
   className,
@@ -57,37 +52,18 @@ function NavigationMenuTrigger({
 }: Primitive.Trigger.Props) {
   return (
     <Primitive.Trigger
-      className={cn(navItemStyle, "group data-popup-open:text-link", className)}
+      className={cn(navItemStyle, "group", className)}
       {...props}
     >
       {children}
-      <svg
-        viewBox="0 0 10 6"
+      {/* A plus that closes to a minus, as in the accordions. */}
+      <span
         aria-hidden="true"
-        className="w-2.5 fill-none stroke-current stroke-[1.5] transition-transform duration-(--duration-fast) group-data-popup-open:rotate-180"
-      >
-        <path d="M1 1l4 4 4-4" />
-      </svg>
+        className="relative ml-1 size-2.5 before:absolute before:inset-x-0 before:top-1/2 before:h-[1.5px] before:-translate-y-1/2 before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-[1.5px] after:-translate-x-1/2 after:bg-current after:transition-transform after:duration-(--duration-base) after:ease-standard group-data-popup-open:after:scale-y-0"
+      />
     </Primitive.Trigger>
   );
 }
-
-function NavigationMenuContent({
-  className,
-  ...props
-}: Primitive.Content.Props) {
-  return (
-    <Primitive.Content
-      className={cn(
-        "transition-opacity duration-(--duration-fast) data-ending-style:opacity-0 data-starting-style:opacity-0",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-const NavigationMenuLink = Primitive.Link;
 
 export {
   navItemStyle,

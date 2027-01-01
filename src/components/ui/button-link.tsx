@@ -17,7 +17,7 @@ const tones = {
 
 export const buttonStyle = (tone: keyof typeof tones, className?: string) =>
   cn(
-    "group/button inline-flex min-h-13 items-stretch text-base font-bold transition-[background-color,transform] duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring active:scale-[0.985]",
+    "group/button inline-flex min-h-13 items-stretch text-base font-bold transition-[background-color,translate,scale] duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring active:scale-[0.985]",
     tones[tone],
     className,
   );

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
+import { ExpertisePanel } from "@/components/layout/expertise-panel";
 import {
   navItemStyle,
   NavigationMenu,
@@ -13,26 +14,59 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import type { NavDivision, NavLink } from "@/config/navigation";
-import { cn } from "@/lib/utils";
+import type { NavDivision, NavLink, NavPhoto } from "@/config/navigation";
 
 export function DesktopNav({
   expertise,
+  photos,
   links,
 }: {
   expertise: NavDivision[];
+  photos: NavPhoto[];
   links: NavLink[];
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState<string | null>(null);
-  const close = () => setOpen(null);
+  const list = useRef<HTMLDivElement>(null);
   const [about, ...rest] = links;
 
+  /** Moves the marker under an item, or back to the open or current one. */
+  const mark = useCallback((target?: Element | null) => {
+    const root = list.current;
+    if (!root) return;
+    const item =
+      target ??
+      root.querySelector("[data-popup-open]") ??
+      root.querySelector("[data-current]");
+    root.toggleAttribute("data-marked", Boolean(item));
+    if (!(item instanceof HTMLElement)) return;
+    const box = item.getBoundingClientRect();
+    const origin = root.getBoundingClientRect().left;
+    root.style.setProperty("--mark-x", `${box.left - origin}px`);
+    root.style.setProperty("--mark-w", `${box.width}`);
+  }, []);
+
+  useEffect(() => {
+    mark();
+    const observer = new ResizeObserver(() => mark());
+    observer.observe(list.current!);
+    return () => observer.disconnect();
+  }, [mark, pathname, open]);
+
+  const current = (href: string) => pathname.startsWith(href);
+  const here = expertise.findIndex(
+    (division) =>
+      division.href === pathname ||
+      division.services.some((service) => service.href === pathname),
+  );
+
   const item = (link: NavLink) => (
-    <NavigationMenuItem key={link.href}>
+    <NavigationMenuItem key={link.href} className="h-full">
       <NavigationMenuLink
+        data-nav-item
+        data-current={current(link.href) ? "" : undefined}
+        aria-current={current(link.href) ? "page" : undefined}
         className={navItemStyle}
-        aria-current={pathname.startsWith(link.href) ? "page" : undefined}
         render={<Link href={link.href} />}
       >
         {link.label}
@@ -45,62 +79,43 @@ export function DesktopNav({
       aria-label="Main"
       value={open}
       onValueChange={(value) => setOpen(value as string | null)}
+      className="h-full"
     >
-      <NavigationMenuList>
-        {item(about)}
-        <NavigationMenuItem value="expertise">
-          <NavigationMenuTrigger
-            className={cn(pathname.startsWith("/services") && "text-link")}
-          >
-            Expertise
-          </NavigationMenuTrigger>
-          <NavigationMenuContent className="w-[min(74rem,calc(100vw-3rem))]">
-            <div className="grid grid-cols-3 gap-x-10 gap-y-9 p-10">
-              {expertise.map((division) => (
-                <div key={division.href}>
-                  <NavigationMenuLink
-                    onClick={close}
-                    className="block text-lg leading-snug font-bold tracking-tight hover:text-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                    render={<Link href={division.href} />}
-                  >
-                    {division.label}
-                  </NavigationMenuLink>
-                  {division.services.length ? (
-                    <ul className="mt-2">
-                      {division.services.map((service) => (
-                        <li key={service.href}>
-                          <NavigationMenuLink
-                            onClick={close}
-                            className="block py-1 text-base text-muted-foreground hover:text-link focus-visible:outline-2 focus-visible:outline-ring"
-                            render={<Link href={service.href} />}
-                          >
-                            {service.label}
-                          </NavigationMenuLink>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="mt-3 text-base text-muted-foreground">
-                      {division.summary}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center justify-between bg-surface-mist px-10 py-5">
-              <p>Not sure where your question belongs?</p>
-              <NavigationMenuLink
-                onClick={close}
-                className="font-bold text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                render={<Link href="/services" />}
-              >
-                See all expertise
-              </NavigationMenuLink>
-            </div>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        {rest.map(item)}
-      </NavigationMenuList>
+      <div
+        ref={list}
+        className="group/nav relative h-full"
+        onPointerOver={(event) =>
+          mark((event.target as Element).closest("[data-nav-item]"))
+        }
+        onPointerLeave={() => mark()}
+        onFocus={(event) => mark(event.target.closest("[data-nav-item]"))}
+        onBlur={() => mark()}
+      >
+        <NavigationMenuList className="flex h-full list-none">
+          {item(about)}
+          <NavigationMenuItem value="expertise" className="h-full">
+            <NavigationMenuTrigger
+              data-nav-item
+              data-current={current("/services") ? "" : undefined}
+            >
+              Expertise
+            </NavigationMenuTrigger>
+            <NavigationMenuContent className="w-full">
+              <ExpertisePanel
+                expertise={expertise}
+                photos={photos}
+                initial={Math.max(here, 0)}
+                onNavigate={() => setOpen(null)}
+              />
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          {rest.map(item)}
+        </NavigationMenuList>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 h-[3px] w-px origin-left translate-x-(--mark-x) scale-x-(--mark-w) bg-highlight opacity-0 transition-[translate,scale,opacity] duration-(--duration-base) ease-entrance group-data-marked/nav:opacity-100 motion-reduce:transition-none"
+        />
+      </div>
     </NavigationMenu>
   );
 }
