@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { Suspense } from "react";
-
 import { RouteMap } from "@/components/motion/route-map";
 import { Arrow } from "@/components/ui/arrow";
 import { servicePath, servicesIn } from "@/content/services";
@@ -44,9 +42,7 @@ export function International() {
         </div>
       </div>
       <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[58%]">
-        <Suspense>
-          <RouteMap className="aspect-[3/2] w-full lg:aspect-auto lg:h-full lg:[mask-image:linear-gradient(to_right,transparent,black_22%)]" />
-        </Suspense>
+        <RouteMap className="aspect-[3/2] w-full lg:aspect-auto lg:h-full lg:[mask-image:linear-gradient(to_right,transparent,black_22%)]" />
       </div>
       <ul className="relative z-10 mx-auto flex max-w-page flex-wrap gap-x-8 gap-y-1 px-gutter pb-10 text-caption text-muted-foreground lg:absolute lg:right-0 lg:bottom-0 lg:pb-8">
         <li className="flex items-center gap-3">
