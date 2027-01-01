@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { cn } from "../../src/lib/utils.ts";
 
 test("custom type sizes survive next to text colours", () => {
-  for (const size of ["display", "heading", "subheading", "body", "caption"]) {
+  for (const size of ["title", "heading", "subheading", "body", "caption"]) {
     assert.equal(cn(`text-${size} text-primary`), `text-${size} text-primary`);
   }
 });

@@ -302,6 +302,20 @@ test("the animated statement stays ordinary text", async ({ page }) => {
   await expect(statement).not.toHaveAttribute("aria-hidden");
 });
 
+test("headings are one size on every page", async ({ page }) => {
+  const h1 = new Set<string>();
+  const h2 = new Set<string>();
+  const size = (node: Element) => getComputedStyle(node).fontSize;
+  for (const path of ["/", "/about", "/services/virtual-cfo", "/contact"]) {
+    await page.goto(path);
+    h1.add(await page.getByRole("heading", { level: 1 }).evaluate(size));
+    const last = page.locator("#closing, #leadership");
+    for (const node of await last.all()) h2.add(await node.evaluate(size));
+  }
+  expect(h1.size).toBe(1);
+  expect(h2.size).toBe(1);
+});
+
 test("service pages are headed by the service's own name", async ({ page }) => {
   for (const [slug, name] of [
     ["loan-syndication", "Loan Syndication & Corporate Borrowing Advisory"],

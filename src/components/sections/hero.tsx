@@ -16,7 +16,7 @@ export function Hero() {
       <section className="relative overflow-clip bg-surface-ink text-surface-ink-foreground [--hero:clamp(35rem,calc(100svh-5.5rem),52rem)] lg:min-h-(--hero) lg:bg-background lg:text-foreground">
         <ArrowClip id="hero-arrow" />
         <div className="relative z-10 mx-auto flex max-w-page flex-col px-gutter pt-10 lg:min-h-(--hero) lg:justify-center lg:pt-10 lg:pb-12">
-          <h1 className="max-w-[10.5em] text-display">
+          <h1 className="max-w-[10.5em] text-title">
             Corporate finance for decisions that are hard to reverse
           </h1>
           <p className="mt-6 max-w-[31rem] text-lg leading-relaxed text-surface-ink-muted lg:max-w-[27rem] lg:text-foreground">

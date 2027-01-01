@@ -6,6 +6,7 @@ import { Closing } from "@/components/sections/closing";
 import { PageHeader } from "@/components/sections/page-header";
 import { SplitSection } from "@/components/sections/service-parts";
 import { Arrow } from "@/components/ui/arrow";
+import { Portrait } from "@/components/ui/portrait";
 import { siteConfig } from "@/config/site";
 import { leadership } from "@/content/leadership";
 import { divisions, servicePath } from "@/content/services";
@@ -81,6 +82,37 @@ export default function Page() {
           photo="concourse"
           tone="teal"
         />
+        <section
+          aria-labelledby="leadership"
+          className="bg-surface-ink py-section surface-dark"
+        >
+          <div className="mx-auto grid max-w-page items-center gap-x-16 gap-y-8 px-gutter lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <Portrait />
+            </div>
+            <div className="lg:col-span-8">
+              <h2 id="leadership" className="text-heading">
+                {leadership.name}
+              </h2>
+              <p className="mt-2 text-subheading text-link">
+                {leadership.role}. {leadership.experience}.
+              </p>
+              <div className="mt-6 grid gap-4 text-lg leading-relaxed">
+                {leadership.biography.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <h3 className="mt-8 text-subheading font-bold">Areas of work</h3>
+              <ul className="mt-3 grid border-t sm:grid-cols-2 sm:gap-x-10">
+                {leadership.areas.map((area) => (
+                  <li key={area} className="border-b py-3">
+                    {area}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
         <section aria-labelledby="why" className="py-section">
           <div className="mx-auto grid max-w-page gap-x-16 gap-y-6 px-gutter lg:grid-cols-12">
             <h2 id="why" className="text-heading lg:col-span-6">
@@ -114,36 +146,9 @@ export default function Page() {
           </div>
         </section>
         <section
-          aria-labelledby="leadership"
-          className="bg-surface-ink py-section surface-dark"
+          aria-labelledby="principles"
+          className="bg-surface-mist py-section"
         >
-          <div className="mx-auto grid max-w-page gap-x-16 gap-y-8 px-gutter lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <h2 id="leadership" className="text-title">
-                {leadership.name}
-              </h2>
-              <p className="mt-4 text-subheading text-link">
-                {leadership.role}. {leadership.experience}.
-              </p>
-              <div className="mt-6 grid max-w-xl gap-4 text-lg leading-relaxed">
-                {leadership.biography.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-            <div className="lg:col-span-6">
-              <h3 className="text-subheading font-bold">Areas of work</h3>
-              <ul className="mt-4 border-t">
-                {leadership.areas.map((area) => (
-                  <li key={area} className="border-b py-3 text-lg">
-                    {area}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-        <section aria-labelledby="principles" className="py-section">
           <div className="mx-auto max-w-page px-gutter">
             <h2 id="principles" className="text-heading">
               What guides the work

@@ -29,7 +29,7 @@ export function Closing({
         <h2
           id="closing"
 
-          className="max-w-[12em] text-title"
+          className="max-w-[12em] text-heading"
         >
           {heading}
         </h2>

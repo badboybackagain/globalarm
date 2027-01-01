@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -8,12 +7,10 @@ import {
 } from "@/components/sections/objectives";
 import { PointList } from "@/components/sections/service-parts";
 import { Arrow } from "@/components/ui/arrow";
-import { ButtonLink } from "@/components/ui/button-link";
 import { Photo } from "@/components/ui/photo";
 import { ReviewNote } from "@/components/ui/review-note";
 import { published, showReviewContent } from "@/config/publication";
 import { engagements, engagementTemplate } from "@/content/engagements";
-import { leadership } from "@/content/leadership";
 import { objectives, testimonials as allTestimonials } from "@/content/home";
 import { insights } from "@/content/insights";
 import { sectors } from "@/content/sectors";
@@ -117,52 +114,6 @@ export function Engagements() {
             </div>
           </article>
         ))}
-      </div>
-    </section>
-  );
-}
-
-export function Leadership() {
-  const { portrait } = leadership;
-  return (
-    <section
-      aria-labelledby="leadership"
-      className="bg-surface-teal surface-dark"
-    >
-      <div className="mx-auto grid max-w-page gap-x-16 gap-y-8 px-gutter py-section lg:grid-cols-12">
-        <div className={portrait ? "lg:col-span-4" : "lg:col-span-5"}>
-          {portrait && (
-            <Image
-              src={portrait}
-              alt={leadership.name}
-              sizes="(min-width: 64rem) 30vw, 90vw"
-              className="mb-8 aspect-[4/5] object-cover notch"
-            />
-          )}
-          <h2 id="leadership" className="text-display">
-            {leadership.name}
-          </h2>
-          <p className="mt-4 text-subheading text-link">
-            {leadership.role}. {leadership.experience}.
-          </p>
-        </div>
-        <div className={portrait ? "lg:col-span-8" : "lg:col-span-7"}>
-          <div className="grid gap-4 text-lg leading-relaxed">
-            {leadership.biography.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <ul className="mt-7 grid border-t sm:grid-cols-2 sm:gap-x-10">
-            {leadership.areas.map((area) => (
-              <li key={area} className="border-b py-3 font-bold">
-                {area}
-              </li>
-            ))}
-          </ul>
-          <ButtonLink href="/about" tone="outlineInk" className="mt-8">
-            About GlobalARM
-          </ButtonLink>
-        </div>
       </div>
     </section>
   );
