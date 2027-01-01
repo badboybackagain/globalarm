@@ -55,7 +55,7 @@ export function Hero() {
                   preload
                   quality={55}
                   fetchPriority="high"
-                  sizes="(min-width: 64rem) 59vw, 106vw"
+                  sizes="(min-width: 64rem) 59vw, 72vw"
                   className="object-cover object-[50%_40%]"
                 />
               </div>

@@ -293,6 +293,15 @@ test("every heading is readable while the page is still loading scripts", async 
   expect(hidden).toBe(0);
 });
 
+test("the animated statement stays ordinary text", async ({ page }) => {
+  await page.goto("/");
+  const statement = page.locator('[data-motion="ink"]');
+  await statement.scrollIntoViewIfNeeded();
+  await expect(statement).toHaveText(/^A loan changes what a company is worth/);
+  await expect(statement).not.toHaveAttribute("aria-label");
+  await expect(statement).not.toHaveAttribute("aria-hidden");
+});
+
 test("service pages are headed by the service's own name", async ({ page }) => {
   for (const [slug, name] of [
     ["loan-syndication", "Loan Syndication & Corporate Borrowing Advisory"],

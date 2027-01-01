@@ -73,6 +73,9 @@ export function PageMotion({ children }: { children: ReactNode }) {
             const color = getComputedStyle(element).color;
             SplitText.create(element, {
               type: "words",
+              // The words stay real text in order, so they need no label.
+              tag: "span",
+              aria: "none",
               autoSplit: true,
               onSplit: (split) =>
                 gsap.fromTo(
