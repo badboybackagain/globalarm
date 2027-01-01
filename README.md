@@ -34,10 +34,13 @@ Before the first browser test, run
 
 ## Content and release switches
 
-Page text lives in `src/content`, contact details in `src/config/site.ts`. An item with
-a `review` field shows in development and staging but is left out when
-`APP_ENV=production`. Search engines are blocked until production also sets
-`SITE_INDEXING=allow`. Both are read during the build.
+Page text lives in `src/content`, contact details in `src/config/site.ts`.
+
+An item with a `review` field is waiting for the client's approval. It is left out of
+every build unless `SHOW_REVIEW_CONTENT=true`, and always left out when
+`APP_ENV=production`. Use that switch only for a private review site behind a password.
+Search engines are blocked until production also sets `SITE_INDEXING=allow`. All of
+these are read during the build, so changing one needs a new build.
 
 Work on `sujal-dev`. `main` is production: see the
 [Git workflow](docs/engineering/GIT_WORKFLOW.md).
