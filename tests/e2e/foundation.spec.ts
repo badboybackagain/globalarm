@@ -82,7 +82,17 @@ test("Tailwind utilities resolve to the brand tokens", async ({ page }) => {
     "rgb(246, 248, 247)",
   );
   await expect(page.locator("body")).toHaveCSS("color", "rgb(4, 53, 70)");
-  await expect(page.locator("main p")).toHaveCSS("color", "rgb(82, 100, 107)");
+  // On a light section. Dark ones give the same class a lighter value.
+  await expect(
+    page
+      .locator("section[aria-labelledby=expertise] p.text-muted-foreground")
+      .first(),
+  ).toHaveCSS("color", "rgb(82, 100, 107)");
+  await expect(
+    page
+      .locator("section[aria-labelledby=leadership] .text-muted-foreground")
+      .first(),
+  ).toHaveCSS("color", "rgb(191, 212, 216)");
 });
 
 test("the unfinished site asks not to be indexed", async ({ page }) => {

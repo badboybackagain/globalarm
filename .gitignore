@@ -21,13 +21,11 @@ next-env.d.ts
 .mcp.local.json
 CLAUDE.local.md
 
-# database dumps and backups (migrations under database/migrations stay tracked)
+# database dumps and backups (migrations under prisma/migrations stay tracked)
 *.dump
 *.sql.gz
 *.sql.zip
 *.bak
-/database/backups/
-/database/dumps/
 
 # client documents: confidential, and this repository is public
 /GlobalARM docs/
@@ -39,6 +37,9 @@ CLAUDE.local.md
 # Satoshi binaries: the ITF Free Font License forbids distributing them through
 # a repository. `npm run fonts:fetch` downloads them from Fontshare.
 /src/assets/fonts/satoshi/*.woff2
+
+# generated Prisma Client: run `npm run db:generate`
+/src/generated/
 
 # skill whose upstream repository has no licence; restore from skills-lock.json
 /.claude/skills/infinity-create-graphics/
@@ -65,3 +66,6 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .superpowers/
+
+# Knowledge graph: contains text from private client documents
+/graphify-out/

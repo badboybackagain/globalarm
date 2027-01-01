@@ -1,0 +1,11 @@
+// Data model for the GlobalARM website. No models yet: add them with the feature
+// that needs them. Workflow: docs/deployment/DATABASE_MIGRATIONS.md
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}

@@ -1,0 +1,14 @@
+# Third-party skills, generated code and lockfiles are not part of this project
+.claude/
+src/generated/
+node_modules/
+.next/
+test-results/
+playwright-report/
+package-lock.json
+
+# Git ignores these private files, but the local graph should include them
+!docs/business/
+!docs/business/**
+!GlobalARM docs/
+!GlobalARM docs/**

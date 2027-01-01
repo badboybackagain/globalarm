@@ -1,21 +1,25 @@
 # Component inventory
 
-No UI components are installed. Record each one here when it is added.
+| Component                                                  | Source                   | Changes made                                               | Used by             |
+| ---------------------------------------------------------- | ------------------------ | ---------------------------------------------------------- | ------------------- |
+| `ui/navigation-menu`                                       | shadcn/ui, Base UI (MIT) | One full-width panel hung from the header, our tokens      | Desktop header      |
+| `ui/accordion`                                             | shadcn/ui, Base UI (MIT) | Our type and rules, plus sign, choice of heading level     | FAQs, mobile menu   |
+| `ui/tabs`                                                  | shadcn/ui, Base UI (MIT) | Behaviour only. Styled where used                          | Homepage objectives |
+| `ui/dialog`                                                | shadcn/ui, Base UI (MIT) | Full-screen panel, no overlay                              | Mobile menu         |
+| `sections/expertise-panels`                                | Ours                     | Sideways panels on wide screens, a downward list on others | Homepage            |
+| `sections/diagram`                                         | Ours                     | Six kinds: flow, tracks, range, matrix, horizons, ladder   | Service pages       |
+| `ui/button-link`, `ui/arrow`, `ui/photo`, `ui/arrow-shape` | Ours                     |                                                            | Everywhere          |
 
-| Component | Source | Location | Changes made | Used by |
-| --------- | ------ | -------- | ------------ | ------- |
-| None yet  |        |          |              |         |
+Shadcn Space page blocks (navbars, heroes, testimonials, contact sections) are paid
+or full layouts, so none is installed.
 
 ## Finding components
 
 ```bash
 npx shadcn@latest search @shadcn-space -q "navbar"
-npx shadcn@latest view @shadcn-space/navbar-19
+npx shadcn@latest view @shadcn-space/<name>
 npx shadcn@latest add @shadcn-space/<name>
 ```
 
 Use the plain names (Base UI), not the `radix/` ones. Items marked `isPro` need a
 paid licence. Follow the checklist in `DESIGN.md` before using one.
-
-React Bits (https://github.com/DavidHDev/react-bits) is a reference only. Check
-each component's licence and dependencies before adapting it.

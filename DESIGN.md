@@ -21,12 +21,11 @@ any future admin screens. The logo keeps its own lettering.
 
 | Use               | Weight  |
 | ----------------- | ------- |
-| Display headings  | 600–800 |
-| Section headings  | 600–700 |
-| Subheadings       | 500–600 |
+| Large headings    | 500     |
+| Subheadings       | 500–700 |
 | Body and captions | 400–500 |
-| Navigation        | 500–600 |
-| Buttons           | 600–700 |
+| Navigation        | 500     |
+| Buttons           | 700     |
 
 Hierarchy comes from size, weight and space. Use `tabular-nums` where figures
 are compared.
@@ -61,7 +60,35 @@ Never install full-page templates.
 | Labels that carry information   | Decorative labels above every heading      |
 | Verified facts                  | Invented metrics, logos or testimonials    |
 
-## Signature idea
+## Signature
 
-One brand moment may grow from the rising arrow in the logo. It is a concept for
-a later phase and is not built.
+The rising arrow in the logo becomes a window onto architecture. It appears large
+once, in the homepage hero, and as a tint in the closing section. Its square corner,
+cut from the lower left, is the `notch` crop on every feature photograph. Never use
+the arrow as a pattern, and never in place of the logo.
+
+## How the pages are composed
+
+- Surfaces change from section to section: light, mist, ocean, deep ocean, deep teal,
+  then an emerald close. Never more than two plain sections in a row.
+- Sections are tight. If a screen holds only a heading and a sentence, it needs more
+  content or less space.
+- A page heading says what the page is. The creative line sits under it as a tagline.
+- Lists with fine rules, not cards.
+- Each area of expertise has its own header surface, diagram surface and section order,
+  set in `looks` in `src/app/services/[slug]/page.tsx`.
+- Every service page has its own diagram and one section unlike the others.
+- Photographs mix industry, trade and desk work with architecture, in one ocean tone.
+  Do not repeat one on the same page. Sources: `docs/design/ASSET_INVENTORY.md`.
+
+## Diagrams
+
+They explain how work fits together. They are never data: no figures, rates, limits or
+forecasts, and a diagram that could be mistaken for a chart says it is illustrative.
+
+## Writing
+
+Plain, specific and calm. Say what a decision involves, not how good we are. No
+guarantees, limits, rates or deadlines. Unapproved content carries a `review` note,
+which keeps
+it out of every build unless someone asks for a private review build.

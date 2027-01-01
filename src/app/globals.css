@@ -15,9 +15,12 @@
 :root {
   --brand-ocean: #043546;
   --brand-teal: #0085a5;
-  --brand-teal-strong: #007591; /* teal text: brand teal fails AA on white */
+  --brand-teal-strong: #006d88; /* teal text: brand teal fails AA on white */
+  --brand-teal-deep: #004f63;
   --brand-emerald: #1ab284;
+  --brand-deep: #02222e;
   --brand-white: #f6f8f7;
+  --brand-mist: #e3eae8;
   --brand-slate: #52646b;
 }
 
@@ -32,6 +35,11 @@
   --popover-foreground: var(--foreground);
   --surface-ink: var(--brand-ocean);
   --surface-ink-foreground: var(--brand-white);
+  --surface-ink-muted: #a9c3c8; /* 7:1 on ink, for secondary text */
+  --surface-ink-border: #24505f;
+  --surface-deep: var(--brand-deep);
+  --surface-mist: var(--brand-mist);
+  --surface-teal: var(--brand-teal-deep);
 
   --primary: var(--brand-ocean);
   --primary-foreground: var(--brand-white);
@@ -54,11 +62,12 @@
 
   --duration-fast: 160ms;
   --duration-base: 280ms;
+  --duration-menu: 420ms;
   --duration-slow: 600ms;
   --duration-cinematic: 1200ms;
 
   --page-gutter: clamp(1.25rem, 5vw, 5rem);
-  --section-space: clamp(4.5rem, 10vw, 10rem);
+  --section-space: clamp(3.5rem, 6.4vw, 6.5rem);
 }
 
 /* 3. Tailwind theme. Satoshi is the only typeface, so every family token
@@ -77,6 +86,12 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-surface-ink: var(--surface-ink);
   --color-surface-ink-foreground: var(--surface-ink-foreground);
+  --color-surface-ink-muted: var(--surface-ink-muted);
+  --color-surface-ink-border: var(--surface-ink-border);
+  --color-surface-deep: var(--surface-deep);
+  --color-surface-mist: var(--surface-mist);
+  --color-surface-teal: var(--surface-teal);
+  --color-brand-teal: var(--brand-teal);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -103,23 +118,23 @@
 }
 
 @theme {
-  /* Preliminary type scale; Phase 01 tunes it against real layouts. */
-  --text-display: clamp(2.75rem, 1.6rem + 5vw, 6.5rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.035em;
-  --text-display--font-weight: 700;
-  --text-heading: clamp(2rem, 1.45rem + 2.4vw, 3.75rem);
-  --text-heading--line-height: 1.08;
-  --text-heading--letter-spacing: -0.025em;
-  --text-heading--font-weight: 700;
+  /* Large sizes are medium weight: Satoshi is strongest big, tight and calm. */
+  --text-title: clamp(2.125rem, 1.6rem + 2vw, 3.375rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.04em;
+  --text-title--font-weight: 500;
+  --text-heading: clamp(1.75rem, 1.45rem + 1.15vw, 2.5rem);
+  --text-heading--line-height: 1.06;
+  --text-heading--letter-spacing: -0.035em;
+  --text-heading--font-weight: 500;
   --text-subheading: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
   --text-subheading--line-height: 1.3;
-  --text-subheading--letter-spacing: -0.01em;
+  --text-subheading--letter-spacing: -0.015em;
   --text-subheading--font-weight: 500;
   --text-body: 1.0625rem;
-  --text-body--line-height: 1.65;
-  --text-caption: 0.875rem;
-  --text-caption--line-height: 1.45;
+  --text-body--line-height: 1.6;
+  --text-caption: 0.9375rem;
+  --text-caption--line-height: 1.5;
 
   --container-page: 90rem;
   --container-content: 72rem;
@@ -140,8 +155,101 @@
   }
   html {
     @apply font-sans antialiased;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply bg-background text-body text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a,
+  button {
+    touch-action: manipulation;
+  }
+  ::selection {
+    background: var(--highlight);
+    color: var(--highlight-foreground);
+  }
+}
+
+/* The arrowhead in the logo is a square with its lower-left corner removed.
+   Photographs and panels use the same cut. */
+@utility notch {
+  --notch: clamp(3rem, 9vw, 8rem);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--notch) 100%,
+    var(--notch) calc(100% - var(--notch)),
+    0 calc(100% - var(--notch))
+  );
+}
+
+/* Dark surfaces change the meaning of the tokens, not the components on them. */
+@utility surface-dark {
+  --foreground: var(--brand-white);
+  --muted-foreground: #bfd4d8;
+  --border: rgb(246 248 247 / 0.2);
+  --input: rgb(246 248 247 / 0.55);
+  --link: #7fe3c0;
+  --ring: var(--brand-emerald);
+  color: var(--foreground);
+}
+
+/* Entrances at first paint, without JavaScript. Text is never part of them. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-layer],
+  [data-wipe] {
+    animation: wipe 1100ms var(--ease-entrance) both;
+  }
+  [data-layer]:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  [data-layer]:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  [data-settle] {
+    animation: settle 1900ms var(--ease-entrance) both;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: polygon(0 100%, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 -100%, 200% 100%, 0 100%);
+  }
+}
+
+/* Colour that fills in the direction of the logo's arrow, and drains back. */
+.arrow-fill {
+  clip-path: polygon(0 100%, 0 100%, 0 100%);
+  visibility: hidden;
+  transition:
+    clip-path var(--duration-menu) var(--ease-entrance),
+    visibility var(--duration-menu);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover > .arrow-fill {
+    clip-path: polygon(0 -100%, 200% 100%, 0 100%);
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrow-open {
+    animation: wipe 700ms var(--ease-entrance) both;
   }
 }

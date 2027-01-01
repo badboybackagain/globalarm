@@ -1,56 +1,55 @@
-export type DatabaseConfig = {
-  host: string;
-  port: number;
-  database: string;
-  user: string;
-  password: string;
-  connectionLimit: number;
-  ssl: { rejectUnauthorized: true; ca?: string } | undefined;
-};
+import { readFileSync } from "node:fs";
 
-type Environment = Record<string, string | undefined>;
+import { databaseName, isLoopback, resolveDatabaseTarget } from "./target.ts";
 
-const REQUIRED = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD"] as const;
+const OPTIONS = new Set([
+  "connection_limit",
+  "sslaccept",
+  "sslcert",
+  "allowPublicKeyRetrieval",
+]);
 
-function readInteger(
-  env: Environment,
-  name: string,
-  fallback: number,
-  max: number,
-): number {
-  const raw = env[name]?.trim();
-  if (!raw) return fallback;
+function readConnectionLimit(raw: string | null): number {
+  if (raw === null) return 5;
   const value = Number(raw);
-  if (!Number.isInteger(value) || value < 1 || value > max) {
-    throw new Error(`${name} must be a whole number from 1 to ${max}.`);
+  if (!Number.isInteger(value) || value < 1 || value > 100) {
+    throw new Error("connection_limit must be a whole number from 1 to 100.");
   }
   return value;
 }
 
-function readSsl(env: Environment): DatabaseConfig["ssl"] {
-  const mode = env.DB_SSL?.trim() || "false";
-  if (mode === "false") return undefined;
-  if (mode !== "true") throw new Error('DB_SSL must be "true" or "false".');
-  // Hosting panels often accept only single-line values, so allow "\n".
-  const ca = env.DB_SSL_CA?.trim().replaceAll("\\n", "\n");
-  return ca ? { rejectUnauthorized: true, ca } : { rejectUnauthorized: true };
+function readSsl(options: URLSearchParams) {
+  const mode = options.get("sslaccept");
+  const certificate = options.get("sslcert");
+  if (mode === null && certificate === null) return undefined;
+  if (mode !== "strict") {
+    throw new Error("sslaccept must be strict, so certificates are verified.");
+  }
+  return certificate
+    ? { rejectUnauthorized: true, ca: readFileSync(certificate, "utf8") }
+    : { rejectUnauthorized: true };
 }
 
-/** Errors name the variables at fault and never include their values. */
-export function readDatabaseConfig(env: Environment): DatabaseConfig {
-  const missing = REQUIRED.filter((name) => !env[name]?.trim());
-  if (missing.length > 0) {
-    throw new Error(
-      `Database is not configured. Missing: ${missing.join(", ")}.`,
-    );
+/** Turns DATABASE_URL into connection settings for Prisma's MySQL adapter. */
+export function readDatabaseConfig(env: Record<string, string | undefined>) {
+  const { url } = resolveDatabaseTarget(env);
+  const options = url.searchParams;
+  for (const name of options.keys()) {
+    if (!OPTIONS.has(name)) {
+      throw new Error(`DATABASE_URL has an unsupported option: ${name}.`);
+    }
   }
   return {
-    host: env.DB_HOST!.trim(),
-    port: readInteger(env, "DB_PORT", 3306, 65535),
-    database: env.DB_NAME!.trim(),
-    user: env.DB_USER!.trim(),
-    password: env.DB_PASSWORD!,
-    connectionLimit: readInteger(env, "DB_CONNECTION_LIMIT", 5, 100),
-    ssl: readSsl(env),
+    host: url.hostname.replace(/^\[|\]$/g, ""),
+    port: Number(url.port || 3306),
+    database: databaseName(url),
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    connectionLimit: readConnectionLimit(options.get("connection_limit")),
+    ssl: readSsl(options),
+    // MySQL 8 logins need this without TLS. Off by default for remote hosts,
+    // where an attacker on the network could answer with their own key.
+    allowPublicKeyRetrieval:
+      isLoopback(url) || options.get("allowPublicKeyRetrieval") === "true",
   };
 }

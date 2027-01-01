@@ -43,6 +43,24 @@ their name, so only their files were checked.
 | `shadcn`                      | `shadcn-ui/ui`                                | `00d00f6` | Components and theming          | Listed |
 | `shadcnspace`                 | `shadcnspace/shadcnspace`                     | `eb86801` | Finding registry components     | Listed |
 
+## Used for the website build
+
+| Skill                                                            | What it changed                                                                                         |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `frontend-design`                                                | One bold idea (the arrow). No labels above headings, no identical cards, numbers only on real sequences |
+| `emil-design-eng`, `choreograph`                                 | Press and hover timing, short overlaps, nothing blocks use                                              |
+| `gsap-core`, `-timeline`, `-react`, `-scrolltrigger`, `-plugins` | `matchMedia`, scoped `useGSAP`, position parameters, SplitText masks and revert                         |
+| `gsap-performance`                                               | Reads before writes, no blanket `will-change`, fewer triggers on phones                                 |
+| `web-design-guidelines`                                          | Form labels, first-error focus, skip link, image sizes, focus states                                    |
+| `fix-layout-shift`                                               | Slow, uncached test at two widths: 0.04 or less                                                         |
+| `break-ui`                                                       | 320 px, long unbroken email, long names, Devanagari text                                                |
+| `vercel-react-best-practices`                                    | Server components by default, `Suspense` boundaries, small client data                                  |
+| `shadcn`, `shadcnspace`                                          | Base UI variants, registry search, licence check                                                        |
+
+Read but not needed: `ui-research` (no outside products were studied),
+`animation-vocabulary` (names only), `improve-animations` (its overview; the full audit
+was not run) and `infinity-create-graphics` (the photographs needed no made graphics).
+
 ## Review notes
 
 - **Not installed:** `animate-expo` and `write-swift` (native apps), and
