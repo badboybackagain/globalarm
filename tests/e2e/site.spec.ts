@@ -410,6 +410,19 @@ test("without JavaScript, content shows and the form leaks nothing", async ({
   await context.close();
 });
 
+test("the homepage arrives whole, with no section waiting for scripts", async ({
+  browser,
+}) => {
+  // A Suspense boundary sends its section hidden, and a script moves it into place.
+  // Until then the page is too short, and scrolling to the section does nothing.
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator("main [data-objectives]")).toBeVisible();
+  await expect(page.locator('body > [hidden][id^="S:"]')).toHaveCount(0);
+  await context.close();
+});
+
 test("the header steps aside when reading down and returns", async ({
   page,
 }) => {

@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { Suspense } from "react";
-
 import {
   ObjectivesTabs,
   type ObjectiveView,
@@ -44,10 +42,7 @@ export function Objectives() {
         <h2 id="objectives" className="mb-5 text-heading lg:mb-7">
           Start from what you need to do
         </h2>
-        {/* Boundaries let the browser start each block separately. */}
-        <Suspense>
-          <ObjectivesTabs objectives={views} />
-        </Suspense>
+        <ObjectivesTabs objectives={views} />
       </div>
     </section>
   );
