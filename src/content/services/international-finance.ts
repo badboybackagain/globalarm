@@ -9,7 +9,7 @@ export const internationalFinanceServices: ServiceCopy[] = [
     title: "Borrowing overseas, with compliance planned from the start",
     description:
       "External commercial borrowing (ECB) advisory: route assessment, end-use, documentation, bank coordination and ongoing reporting considerations.",
-    photo: "port",
+    photo: "externalBorrowing",
     challenge: {
       heading: "The rate is only part of the cost",
       body: [
@@ -139,7 +139,7 @@ export const internationalFinanceServices: ServiceCopy[] = [
     title: "Debt today, possibly equity tomorrow",
     description:
       "Foreign currency convertible bond (FCCB) advisory: suitability, dilution, currency exposure and coordination with authorised intermediaries.",
-    photo: "canyon",
+    photo: "convertibleBonds",
     challenge: {
       heading: "Three risks in one instrument",
       body: [
@@ -263,7 +263,7 @@ export const internationalFinanceServices: ServiceCopy[] = [
     title: "Clear the regulatory path before money moves",
     description:
       "FEMA and cross-border transaction advisory: overseas and inbound investment, foreign company offices, regulatory due diligence and documentation.",
-    photo: "concourse",
+    photo: "femaCompliance",
     challenge: {
       heading: "Ordinary transactions, unfamiliar obligations",
       body: [
@@ -394,7 +394,7 @@ export const internationalFinanceServices: ServiceCopy[] = [
     title: "Choose the market before the market chooses you",
     description:
       "Global expansion advisory for Indian businesses: market research, entry planning, structure, registration coordination and cross-border finance.",
-    photo: "bridge",
+    photo: "globalExpansion",
     challenge: {
       heading: "Demand is the easy part to see",
       body: [

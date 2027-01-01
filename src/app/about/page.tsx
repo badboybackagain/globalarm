@@ -79,7 +79,7 @@ export default function Page() {
           title="About GlobalARM"
           tagline="Advice for the decisions that shape a company"
           intro="GlobalARM Corporate Services advises businesses on finance, transactions, risk and growth, in India and across borders."
-          photo="concourse"
+          photo="boardroom"
           tone="teal"
         />
         <section

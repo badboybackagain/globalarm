@@ -10,7 +10,7 @@ export const transactionServices: ServiceCopy[] = [
     title: "A deal is a decision, then a hundred smaller ones",
     description:
       "M&A advisory for buyers and sellers: target review, transaction readiness, structuring, financing options and completion support.",
-    photo: "pen",
+    photo: "mergersAcquisitions",
     challenge: {
       heading: "Momentum is the hidden risk",
       body: [
@@ -146,7 +146,7 @@ export const transactionServices: ServiceCopy[] = [
     title: "Verify what you have been told",
     description:
       "Corporate due diligence for investors, buyers and lenders: financial, commercial, tax, regulatory, governance and management review.",
-    photo: "ribs",
+    photo: "dueDiligence",
     challenge: {
       heading: "Every business presents its best version",
       body: [
@@ -282,7 +282,7 @@ export const transactionServices: ServiceCopy[] = [
     title: "A number you can explain",
     description:
       "Business and enterprise valuation advisory for fundraising, transactions, ESOPs, start-ups and shareholder decisions.",
-    photo: "sails",
+    photo: "businessValuation",
     challenge: {
       heading: "Value depends on the question",
       body: [

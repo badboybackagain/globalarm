@@ -25,7 +25,7 @@ const allInsights: Insight[] = [
     title: "Before you ask for funding, answer these five questions",
     summary:
       "Most funding proposals are weakened by a question the company could have answered itself.",
-    photo: "papers",
+    photo: "capitalAdvisory",
     service: "loan-syndication",
     category: "Funding",
     takeaways: [
@@ -79,7 +79,7 @@ const allInsights: Insight[] = [
     title: "What due diligence is really asking",
     summary:
       "The checklist can run to hundreds of lines. Underneath it are four questions.",
-    photo: "pen",
+    photo: "dueDiligence",
     service: "corporate-due-diligence",
     category: "Transactions",
     takeaways: [
@@ -126,7 +126,7 @@ const allInsights: Insight[] = [
     title: "Why one business can have three valuations",
     summary:
       "A valuation answers a question. Change the question and the figure moves.",
-    photo: "sails",
+    photo: "businessValuation",
     service: "enterprise-valuation",
     category: "Valuation",
     takeaways: [
@@ -177,7 +177,7 @@ const allInsights: Insight[] = [
     title: "International expansion: what to settle before the first flight",
     summary:
       "An overseas entity is easy to open and hard to close. A few decisions are better made at home.",
-    photo: "horizon",
+    photo: "globalExpansion",
     service: "global-expansion",
     category: "International",
     takeaways: [
@@ -224,7 +224,7 @@ const allInsights: Insight[] = [
     title: "Overseas borrowing: compare the whole cost, not the rate",
     summary:
       "A lower rate abroad is the start of a comparison, not the end of one.",
-    photo: "port",
+    photo: "externalBorrowing",
     service: "ecb-compliance",
     category: "International",
     takeaways: [
@@ -272,7 +272,7 @@ const allInsights: Insight[] = [
     slug: "first-steps-when-fraud-is-suspected",
     title: "The first days after you suspect fraud",
     summary: "What you do early decides what you will be able to prove later.",
-    photo: "spiral",
+    photo: "forensicAudit",
     service: "forensic-audit",
     category: "Risk",
     takeaways: [
@@ -322,7 +322,7 @@ const allInsights: Insight[] = [
     title: "Five signs you have outgrown your finance function",
     summary:
       "The accounts are up to date, and you still cannot answer the question that matters.",
-    photo: "ledger",
+    photo: "virtualCfo",
     service: "virtual-cfo",
     category: "Strategic finance",
     takeaways: [

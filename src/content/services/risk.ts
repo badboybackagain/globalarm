@@ -9,7 +9,7 @@ export const riskServices: ServiceCopy[] = [
     title: "Follow the transaction, not the explanation",
     description:
       "Forensic audit and financial investigation: suspected fraud, asset misappropriation, misstated accounts, internal-control review and evidence-based reporting.",
-    photo: "spiral",
+    photo: "forensicAudit",
     challenge: {
       heading: "Suspicion is not evidence",
       body: [
@@ -146,7 +146,7 @@ export const riskServices: ServiceCopy[] = [
     title: "Who are you really dealing with?",
     description:
       "Corporate intelligence and background enquiries on companies, promoters and counterparties, covering reputation, relationships and red flags.",
-    photo: "night",
+    photo: "corporateIntelligence",
     challenge: {
       heading: "Accounts describe a company, not its conduct",
       body: [
@@ -263,7 +263,7 @@ export const riskServices: ServiceCopy[] = [
     title: "Understand the numbers behind the disagreement",
     description:
       "Commercial dispute advisory: financial analysis, evidence preparation and support for shareholder, partnership, contract and supplier disputes.",
-    photo: "crossing",
+    photo: "disputeAdvisory",
     challenge: {
       heading: "Positions harden faster than facts",
       body: [

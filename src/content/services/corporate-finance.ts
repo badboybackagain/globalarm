@@ -10,7 +10,7 @@ export const corporateFinanceServices: ServiceCopy[] = [
     title: "One borrowing requirement, organised for several lenders",
     description:
       "Corporate loan advisory and syndication support: credit analysis, loan structuring, lender materials and coordination through to documentation.",
-    photo: "site",
+    photo: "loanSyndication",
     challenge: {
       heading: "A large requirement rarely suits a single conversation",
       body: [
@@ -142,7 +142,7 @@ export const corporateFinanceServices: ServiceCopy[] = [
     title: "When repayments no longer match the business",
     description:
       "Corporate debt restructuring and one-time settlement advisory: assessing obligations, preparing proposals and supporting lender negotiations.",
-    photo: "span",
+    photo: "debtRestructuring",
     challenge: {
       heading: "Options narrow with every missed date",
       body: [

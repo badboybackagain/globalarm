@@ -10,7 +10,10 @@ export const leadership: {
   role: string;
   biography: string[];
   areas: string[];
-  /** Add the real photograph here. Never a stock or generated portrait. */
+  /**
+   * Import the real photograph and set it here. It replaces the placeholder in
+   * `portrait.tsx` and its label on every page.
+   */
   portrait?: StaticImageData;
 } = {
   name: "Rahul Dhongde",

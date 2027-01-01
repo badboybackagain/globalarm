@@ -3,61 +3,74 @@
 ## Brand
 
 `public/brand`: logo, reversed logo and mark, taken from the client's artwork and
-unchanged. `share.jpg` is the link preview, made from the homepage.
+unchanged. `share.jpg` is the link preview, showing the homepage photograph. It stays
+JPEG because some apps that show link previews do not accept WebP.
 
 ## Photographs
 
-In `src/assets/photos`, served through `next/image`. Each was cropped and given one
-ocean tone so they read as a set. All are stock. Those in the
-first table come from Unsplash through Lorem Picsum. The
-[Unsplash licence](https://unsplash.com/license) allows free commercial use without
-credit. We keep the credits here. None is presented as a
-GlobalARM office, project, person or client.
+Every photograph is WebP, in `src/assets/photos`, and is served through `next/image`.
+`src/content/photos.ts` is the only place that names the files: it gives each one a
+business name, alt text and the focal point used when a frame crops it. Which page uses
+which photograph is in `IMAGERY_AUDIT.md`.
 
-| File               | Photographer        | Source                          |
-| ------------------ | ------------------- | ------------------------------- |
-| `arch.jpg`         | Matthew Wiebe       | unsplash.com/photos/HeVd38MWnw4 |
-| `ascent.jpg`       | Mike Wilson         | unsplash.com/photos/rM7B4DheQc0 |
-| `bridge.jpg`       | Liane Metzler       | unsplash.com/photos/c5uShPcKLAE |
-| `canyon.jpg`       | Matthew Wiebe       | unsplash.com/photos/VviFtDJakYk |
-| `concourse.jpg`    | Erez Attias         | unsplash.com/photos/KqVHRmHVwwM |
-| `crossing.jpg`     | Anthony DELANOIX    | unsplash.com/photos/b5POxb2aL9o |
-| `gable.jpg`        | Samuel Zeller       | unsplash.com/photos/WlD3vixTVUg |
-| `hall.jpg`         | Sylwia Bartyzel     | unsplash.com/photos/sfO5mHyObtM |
-| `lattice.jpg`      | Mika Ruusunen       | unsplash.com/photos/ypVM8PnygUo |
-| `night.jpg`        | Padurariu Alexandru | unsplash.com/photos/ZKBQmgMyf8s |
-| `ribs.jpg`         | Patrik Göthe        | unsplash.com/photos/xiTFENI0dMY |
-| `rotunda.jpg`      | Drew Patrick Miller | unsplash.com/photos/VLT62-JzddA |
-| `sails.jpg`        | Samuel Zeller       | unsplash.com/photos/j0g8taxHZa0 |
-| `span.jpg`         | Calvin Chin         | unsplash.com/photos/LH9u2Us4T7A |
-| `spiral.jpg`       | Len dela Cruz       | unsplash.com/photos/ScEKf8u7y-c |
-| `terraces.jpg`     | Julien Moreau       | unsplash.com/photos/688Fna1pwOQ |
-| `deliberation.jpg` | Charles Forerunner  | unsplash.com/photos/3fPXt37X6UQ |
-| `horizon.jpg`      | John Maravelakis    | unsplash.com/photos/Vosp2wlY3Bs |
-| `interchange.jpg`  | Steven Lewis        | unsplash.com/photos/dmHnXJ-5ilQ |
-| `railyard.jpg`     | Martin Wessely      | unsplash.com/photos/LQiXb7dA4Dk |
-| `silos.jpg`        | André Robillard     | unsplash.com/photos/IUwLkxL49co |
-| `tower.jpg`        | Mihail Ribkin       | unsplash.com/photos/VjmlDjePHjE |
+All are stock. None shows a GlobalARM office, project, client or member of staff, and no
+text may suggest it does. Each was cropped and given one light ocean tone.
 
-These are CC0 (public domain dedication) from rawpixel. They are 1024 px wide, so use
-them at up to about 700 px, never full width.
+| File (`.webp`)                                    | Photographer                      | Source                                                                                                                    | Licence       |
+| ------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `hero/corporate-finance-discussion`               | Direct Media                      | stocksnap.io/photo/business-office-IHBPBLYUFE                                                                             | CC0           |
+| `leadership/temporary-placeholder-executive`      | Burst                             | stocksnap.io/photo/businessman-thinking-TGG4JHNHB8                                                                        | CC0           |
+| `pillars/corporate-funding-review`                | Matthew Henry                     | burst.shopify.com/photos/reading-charts-at-business-meeting                                                               | Burst         |
+| `pillars/international-finance-discussion`        | Charles Forerunner                | stocksnap.io/photo/office-work-HZCASACP3N                                                                                 | CC0           |
+| `pillars/transaction-document-review`             | rawpixel                          | rawpixel.com/image/5962416                                                                                                | CC0           |
+| `pillars/financial-records-examination`           | Sarah Pflug                       | burst.shopify.com/photos/paperwork-filing                                                                                 | Burst         |
+| `pillars/financial-planning-session`              | Sarah Pflug                       | burst.shopify.com/photos/team-sales-business-meeting                                                                      | Burst         |
+| `services/loan-syndication-proposal-meeting`      | Matthew Henry                     | burst.shopify.com/photos/office-team-business-meeting                                                                     | Burst         |
+| `services/debt-restructuring-review`              | Direct Media                      | stocksnap.io/photo/business-people-H6PSN9BPGZ                                                                             | CC0           |
+| `services/external-commercial-borrowing-port`     | Chuttersnap                       | stocksnap.io/photo/container-van-PYJKVJ1ST1                                                                               | CC0           |
+| `services/convertible-bonds-market-analysis`      | Negative Space                    | stocksnap.io/photo/stockmarket-charts-G3YOGRBLF3                                                                          | CC0           |
+| `services/fema-compliance-documentation`          | rawpixel                          | rawpixel.com/image/5917619                                                                                                | CC0           |
+| `services/global-expansion-airport-travellers`    | Matt Moloney                      | stocksnap.io/photo/airport-terminal-4LNIPV0W8H                                                                            | CC0           |
+| `services/mergers-acquisitions-agreement-signing` | rawpixel                          | rawpixel.com/image/5942999                                                                                                | CC0           |
+| `services/due-diligence-figures-check`            | Shopify Partners                  | burst.shopify.com/photos/finances-and-budget                                                                              | Burst         |
+| `services/business-valuation-charts`              | khunkorn laowisit                 | stocksnap.io/photo/data-chart-2O0IOI1DA8                                                                                  | CC0           |
+| `services/forensic-audit-document-examination`    | João Silas                        | stocksnap.io/photo/writing-book-NO25KUN6AI                                                                                | CC0           |
+| `services/corporate-intelligence-research`        | Matthew Henry                     | burst.shopify.com/photos/man-pointing-at-laptop-screen-analytics                                                          | Burst         |
+| `services/dispute-advisory-negotiation`           | Direct Media                      | stocksnap.io/photo/business-meeting-Z1ZIMB54UM                                                                            | CC0           |
+| `services/virtual-cfo-working-session`            | Matthew Henry                     | burst.shopify.com/photos/business-women-working                                                                           | Burst         |
+| `services/gst-invoice-review`                     | Shopify Partners                  | burst.shopify.com/photos/bills-and-bill-payment                                                                           | Burst         |
+| `services/manufacturing-site-assessment`          | Shopify Partners                  | burst.shopify.com/photos/construction-site-plans                                                                          | CC0           |
+| `industries/transport-infrastructure`             | Steven Lewis                      | unsplash.com/photos/dmHnXJ-5ilQ                                                                                           | Unsplash      |
+| `industries/engineering-drawing-review`           | Shopify Partners                  | burst.shopify.com/photos/hands-on-blueprints                                                                              | CC0           |
+| `industries/dairy-processing-vat`                 | New Brunswick / Nouveau-Brunswick | commons.wikimedia.org/wiki/File:Investment\_in\_cheese\_factory\_Investissement\_dans\_une\_fromagerie\_(33739088880).jpg | Public domain |
+| `industries/lender-credit-team`                   | Matthew Henry                     | burst.shopify.com/photos/tech-group-meeting-flatlay                                                                       | Burst         |
+| `industries/software-founders`                    | Sarah Pflug                       | burst.shopify.com/photos/programmers-reviewing-code-on-computer                                                           | Burst         |
+| `company/corporate-boardroom`                     | Benjamin Child                    | stocksnap.io/photo/office-work-FSU5SG0X4U                                                                                 | CC0           |
+| `company/adviser-weighing-a-decision`             | Direct Media                      | stocksnap.io/photo/business-man-LLINRLUPA4                                                                                | CC0           |
 
-| File          | Shows                                             | Source                     | Used for                   |
-| ------------- | ------------------------------------------------- | -------------------------- | -------------------------- |
-| `port.jpg`    | Containers                                        | rawpixel.com/image/3305642 | Overseas borrowing         |
-| `site.jpg`    | Building under cranes                             | rawpixel.com/image/5969886 | Loan syndication           |
-| `weld.jpg`    | Welding sparks                                    | rawpixel.com/image/5907752 | Engineering, manufacturing |
-| `papers.jpg`  | Hands over a contract                             | rawpixel.com/image/5962416 | Transactions               |
-| `pen.jpg`     | Signature line                                    | rawpixel.com/image/5905199 | Mergers, why GlobalARM     |
-| `ledger.jpg`  | Notes in a ledger                                 | rawpixel.com/image/5917619 | Strategic finance          |
-| `servers.jpg` | Server cabinets, cropped to remove a maker's name | rawpixel.com/image/6042704 | Software                   |
+- **CC0** and **public domain**: free for commercial use, no credit needed.
+- **Burst**: [free for commercial use](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved)
+  without credit. The photographs may not be sold or offered as a photo library.
+- **Unsplash**: [free for commercial use](https://unsplash.com/license) without credit.
 
-`portrait-placeholder.jpg` stands in for the leadership portrait, and is labelled as a
-placeholder. By Thong Vo, unsplash.com/photos/g28MgVK85bQ, Unsplash licence. It shows no
-face. Setting `portrait` in `src/content/leadership.ts` replaces it.
+These licences cover the photograph. They do not promise that the people shown agreed to
+endorse a company, so never place a name, title or quotation beside them.
 
-`silos.jpg` is cropped to remove a company name. New photographs were resized, toned and
-saved as progressive JPEG. Next.js then serves each screen a smaller modern format.
+The three rawpixel files are 1024 px wide. Use them at up to about 700 px. The pillar one
+also fills the wide header on its own page, where a larger one would be sharper.
+
+### Leadership portrait
+
+`leadership/temporary-placeholder-executive` is a stock photograph of someone else. The
+page says so under the picture, and that label must stay while it is used. Setting
+`portrait` in `src/content/leadership.ts` replaces the picture and removes the label on
+every page. Then delete the stock file.
+
+### Adding a photograph
+
+Crop it, export WebP at quality 82 and up to 2000 px wide, name it after the business
+subject, add it to `photos.ts` and record it above. `npm test` fails on other formats,
+unused files and a service photograph used twice.
 
 The arrow window in the hero is a clip shape in code
 (`src/components/ui/arrow-shape.tsx`), not an image.
