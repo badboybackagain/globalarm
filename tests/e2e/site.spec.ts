@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { leadership } from "../../src/content/leadership";
+
 // Home, a page of each kind, and every service layout.
 const sample = [
   "/",
@@ -439,4 +441,20 @@ test("the header steps aside when reading down and returns", async ({
   await expect.poll(bottom).toBeLessThanOrEqual(0);
   await page.evaluate(() => scrollTo({ top: 1300, behavior: "instant" }));
   await expect.poll(bottom).toBeGreaterThan(60);
+});
+
+test("the stand-in portrait is never passed off as the consultant", async ({
+  page,
+}) => {
+  test.skip(Boolean(leadership.portrait), "the real portrait is in place");
+  for (const path of ["/", "/about"]) {
+    await page.goto(path);
+    const figure = page.locator("section[aria-labelledby=leadership] figure");
+    await expect(figure).toContainText(
+      `Temporary placeholder. This is not ${leadership.name}.`,
+    );
+    await expect(figure.getByRole("img")).not.toHaveAccessibleName(
+      new RegExp(leadership.name),
+    );
+  }
 });

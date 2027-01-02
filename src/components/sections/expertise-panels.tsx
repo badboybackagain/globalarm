@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Arrow } from "@/components/ui/arrow";
-import { photos, type PhotoKey } from "@/content/photos";
+import { photo, type PhotoKey } from "@/content/photos";
 import { cn } from "@/lib/utils";
 
 export type PanelArea = {
@@ -53,11 +53,12 @@ export function ExpertisePanels({ areas }: { areas: PanelArea[] }) {
               className="absolute inset-y-0 right-0 w-full opacity-35 transition-opacity duration-(--duration-slow) group-data-open/panel:opacity-60 xl:w-[46rem] xl:opacity-80 xl:group-data-open/panel:opacity-100"
             >
               <Image
-                src={photos[area.photo].src}
+                src={photo(area.photo).src}
                 alt=""
                 fill
                 sizes="(min-width: 80rem) 46rem, 92vw"
                 className="object-cover"
+                style={{ objectPosition: photo(area.photo).focus }}
               />
             </div>
             <div

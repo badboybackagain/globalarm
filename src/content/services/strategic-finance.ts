@@ -9,7 +9,7 @@ export const strategicFinanceServices: ServiceCopy[] = [
     title: "A CFO’s judgement, without the full-time post",
     description:
       "Virtual CFO services for growing companies: forecasting, budgeting, cash-flow management, reporting, margin analysis and funding readiness.",
-    photo: "lattice",
+    photo: "virtualCfo",
     challenge: {
       heading: "The decisions have grown. The finance team has not.",
       body: [
@@ -142,7 +142,7 @@ export const strategicFinanceServices: ServiceCopy[] = [
     title: "GST is a business question before it is a return",
     description:
       "GST and indirect tax advisory: impact analysis, diagnostic review, planning, refunds, transactions and support with audits and notices.",
-    photo: "railyard",
+    photo: "gstAdvisory",
     challenge: {
       heading: "Compliant, and still losing money to tax",
       body: [
@@ -275,7 +275,7 @@ export const strategicFinanceServices: ServiceCopy[] = [
     title: "Plan the factory on paper first",
     description:
       "Business advisory for manufacturers: business and financial planning, structure, registration and licence coordination, supply and expansion planning.",
-    photo: "weld",
+    photo: "manufacturingAdvisory",
     challenge: {
       heading: "Fixed costs arrive before the first order",
       body: [

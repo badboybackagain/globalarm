@@ -168,6 +168,7 @@ export function ExpertisePanel({
                 loading="eager"
                 sizes="29vw"
                 className="object-cover"
+                style={{ objectPosition: photo.focus }}
               />
             </div>
           ))}

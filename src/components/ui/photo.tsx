@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { photos, type PhotoKey } from "@/content/photos";
+import { photo, type PhotoKey } from "@/content/photos";
 import { cn } from "@/lib/utils";
 
 /** A photograph in a fixed frame, so it never shifts the layout. */
@@ -26,7 +26,7 @@ export function Photo({
   /** Stretch to the height of its column. */
   fill?: boolean;
 }) {
-  const { src, alt } = photos[name];
+  const { src, alt, focus } = photo(name);
   return (
     <div
       className={lead || fill ? "h-full" : undefined}
@@ -44,6 +44,7 @@ export function Photo({
             quality={lead ? 55 : 75}
             fetchPriority={lead ? "high" : undefined}
             className={cn("object-cover", imageClassName)}
+            style={{ objectPosition: focus }}
           />
         </div>
       </div>

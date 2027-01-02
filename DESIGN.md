@@ -3,7 +3,7 @@
 The site should feel like bespoke work from an international design studio:
 institutionally credible, precise, editorial and quietly luxurious. Corporate,
 not startup. References: contemporary financial advisory firms, Swiss editorial
-design, architectural photography.
+design.
 
 Token values are in `docs/design/DESIGN_SYSTEM.md`.
 
@@ -52,17 +52,17 @@ Never install full-page templates.
 
 ## Use and avoid
 
-| Use                             | Avoid                                      |
-| ------------------------------- | ------------------------------------------ |
-| Strong type as the main visual  | Generic SaaS layouts, repeated bento grids |
-| Licensed, authentic photography | AI illustrations, stock handshakes         |
-| Flat colour and fine rules      | Glassmorphism, needless gradients, glows   |
-| Labels that carry information   | Decorative labels above every heading      |
-| Verified facts                  | Invented metrics, logos or testimonials    |
+| Use                            | Avoid                                      |
+| ------------------------------ | ------------------------------------------ |
+| Strong type as the main visual | Generic SaaS layouts, repeated bento grids |
+| Photographs of the work itself | Unrelated architecture, staged handshakes  |
+| Flat colour and fine rules     | Glassmorphism, needless gradients, glows   |
+| Labels that carry information  | Decorative labels above every heading      |
+| Verified facts                 | Invented metrics, logos or testimonials    |
 
 ## Signature
 
-The rising arrow in the logo becomes a window onto architecture. It appears large
+The rising arrow in the logo becomes a window onto people at work. It appears large
 once, in the homepage hero, and as a tint in the closing section. Its square corner,
 cut from the lower left, is the `notch` crop on every feature photograph. Never use
 the arrow as a pattern, and never in place of the logo.

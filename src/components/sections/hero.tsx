@@ -49,14 +49,14 @@ export function Hero() {
             <div data-settle className="absolute inset-0">
               <div data-parallax className="absolute inset-x-0 -inset-y-[8%]">
                 <Image
-                  src={photos.tower.src}
+                  src={photos.financeDiscussion.src}
                   alt=""
                   fill
                   preload
                   quality={55}
                   fetchPriority="high"
                   sizes="(min-width: 64rem) 59vw, 72vw"
-                  className="object-cover object-[50%_40%]"
+                  className="object-cover"
                 />
               </div>
             </div>

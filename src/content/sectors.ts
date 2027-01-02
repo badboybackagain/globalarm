@@ -26,7 +26,7 @@ export const sectors: Sector[] = [
       "Which claims are worth pursuing, and what are they worth?",
     ],
     services: ["loan-syndication", "debt-restructuring", "dispute-advisory"],
-    photo: "interchange",
+    photo: "infrastructure",
     context:
       "Cash leaves early and returns late. Approvals, land, weather and public clients all move the schedule, while interest runs to the day.",
     scenarios: [
@@ -46,7 +46,7 @@ export const sectors: Sector[] = [
       "How should an overseas order be financed and hedged?",
     ],
     services: ["mergers-acquisitions", "virtual-cfo", "fema-advisory"],
-    photo: "weld",
+    photo: "engineering",
     context:
       "Every order is its own small business. Margin is decided in the estimate, lost in the variation, and often visible only after delivery.",
     scenarios: [
@@ -70,7 +70,7 @@ export const sectors: Sector[] = [
       "gst-advisory",
       "enterprise-valuation",
     ],
-    photo: "silos",
+    photo: "manufacturingDairy",
     context:
       "Scale helps only when capacity is used. Stock, seasonal supply and credit to distributors absorb cash before profit appears.",
     scenarios: [
@@ -94,7 +94,7 @@ export const sectors: Sector[] = [
       "forensic-audit",
       "corporate-intelligence",
     ],
-    photo: "night",
+    photo: "lenders",
     context:
       "Growth is easy to show and quality takes longer to appear. Investors, auditors and regulators all look for the gap between them.",
     scenarios: [
@@ -114,7 +114,7 @@ export const sectors: Sector[] = [
       "How should employee shares be planned?",
     ],
     services: ["virtual-cfo", "enterprise-valuation", "global-expansion"],
-    photo: "servers",
+    photo: "software",
     context:
       "Spending is certain and revenue is a forecast. Each funding round settles a price, a set of rights and a deadline.",
     scenarios: [

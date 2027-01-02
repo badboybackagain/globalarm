@@ -22,7 +22,7 @@ export function Difference() {
           </div>
           <div className="lg:col-span-5">
             <Photo
-              name="pen"
+              name="adviserDecision"
               decorative
               sizes="(min-width: 64rem) 38vw, 90vw"
               className="aspect-[16/10] [--notch:clamp(2.5rem,5vw,4.5rem)]"
